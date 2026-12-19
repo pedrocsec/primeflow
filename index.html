@@ -1,0 +1,885 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#121417">
+<title>PRIMEFLOW — CRM de Prospecção</title>
+<script>const DEFAULT_LOGO='data:image/webp;base64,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';document.addEventListener('DOMContentLoaded',function(){var f=document.getElementById('pfFavicon');if(f)f.href=DEFAULT_LOGO;document.querySelectorAll('img[data-default-logo]').forEach(function(i){i.src=DEFAULT_LOGO})});</script>
+<link rel="icon" id="pfFavicon">
+<style>
+/* PRIMEFLOW — folha de estilos única (variáveis e regras consolidadas) */
+button,input,select,textarea{font:inherit}
+.app{display:grid;grid-template-columns:235px 1fr;min-height:100vh}.nav button.active,.nav button:hover{background:var(--green2);color:var(--green);border-color:#285438}.actions{display:flex;gap:8px;flex-wrap:wrap}.stat small{color:var(--muted)}.card h2{font-size:16px;margin:0 0 14px}.field{display:grid;gap:5px}.field label{font-size:12px;color:var(--muted)}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:620px}td strong{display:block}.muted{color:var(--muted);font-size:12px}.queue{display:grid;gap:9px}.queueitem{padding:12px;background:#0d1510;border:1px solid var(--line);border-radius:12px}.queueitem .qtop{display:flex;justify-content:space-between;gap:8px}.queueitem p{margin:6px 0;color:var(--muted);font-size:12px}.template{padding:13px;border:1px solid var(--line);border-radius:12px;background:#0e1611;margin-bottom:9px}.template h3{font-size:13px;margin:0 0 6px}.template p{white-space:pre-wrap;color:#c6d3ca;font-size:12px;margin:0 0 10px}.section{display:none}.section.active{display:block}.modal.show{display:flex}.dialoghead{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.formgrid .wide{grid-column:1/-1}
+@media(max-width:900px){.app{grid-template-columns:1fr}.brand{padding:0 5px 12px}.nav{display:flex;overflow:auto}.side-note{display:none}.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}main{padding:20px 14px 40px}}
+@media(max-width:520px){.top{align-items:flex-start;flex-direction:column}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:23px}.formgrid{grid-template-columns:1fr}.formgrid .wide{grid-column:auto}.actions button{flex:1}.toolbar input{max-width:none;flex:1}}
+button:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.card,.stat,.queueitem,.template{transition:transform .25s var(--ease),border-color .25s,box-shadow .25s}
+.stat{position:relative;overflow:hidden}
+.stat-foot{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.card-heading{display:flex;align-items:center;justify-content:space-between}
+.status-chart{display:grid;gap:12px}
+.chart-row{display:grid;grid-template-columns:85px 1fr 28px;gap:10px;align-items:center;font-size:12px}
+@keyframes growbar{to{width:var(--w)}}
+.quick-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.settings-card{min-height:210px;display:flex;flex-direction:column;align-items:flex-start}
+.settings-card button{margin-top:auto}
+.settings-card h2{margin-bottom:4px}
+.settings-info p:last-child{margin-bottom:0}
+.queueitem:hover,.template:hover{transform:translateX(3px);border-color:#3d6148}
+.reveal{animation:reveal .48s var(--ease) both}
+@keyframes reveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){.settings-grid{grid-template-columns:1fr}.quick-actions{grid-template-columns:1fr}.quick-action{min-height:75px}.chart-row{grid-template-columns:75px 1fr 24px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+.queue-stats{grid-template-columns:repeat(5,minmax(0,1fr))}
+.queue-card{display:grid;grid-template-columns:1fr auto;gap:10px;padding:15px;background:#0d1510;border:1px solid var(--line);border-radius:14px;transition:transform .25s var(--ease),border-color .25s}
+.queue-card:hover{transform:translateX(3px);border-color:#3d6148}
+.queue-card h3{margin:0 0 4px;font-size:15px}
+.runner-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.runner h2{margin:6px 0 2px;font-size:22px;letter-spacing:-.5px}
+.runner .msg{white-space:pre-wrap;background:#0a100c;border:1px solid var(--line);border-radius:12px;padding:14px;margin:14px 0;color:#dbe7dd;line-height:1.55}
+.runner-actions{display:flex;gap:8px;flex-wrap:wrap}
+.runner-actions .primary{flex:1;min-width:150px}
+.runner textarea.msg-edit{width:100%;min-height:170px;resize:vertical;background:#0a100c;border:1px solid var(--line);border-radius:12px;padding:14px;margin:8px 0 4px;color:#dbe7dd;line-height:1.55;font:inherit}
+.template textarea{width:100%;min-height:150px;resize:vertical;line-height:1.55}
+.template .tpl-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.template .actions{justify-content:flex-end;flex-wrap:wrap}
+.toast.show{transform:translate(-50%,0);opacity:1}
+@media(max-width:1100px){.queue-stats{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.queue-stats{grid-template-columns:repeat(2,1fr)}.queue-card{grid-template-columns:1fr}.runner-actions button{flex:1}}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+.brand span{color:var(--green);text-shadow:0 0 18px rgba(46,230,168,.55)}
+.side-note{position:absolute;bottom:22px;left:24px;right:24px;font-size:11px;color:var(--faint)}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;font-weight:800;color:var(--green)}
+.sub{color:var(--muted)}
+.muted,.field label,.hint,.stat small,.stat-foot{color:var(--muted)}
+.stat small,.field label{font-weight:650;letter-spacing:.2px}
+.stats .stat{box-shadow:inset 0 3px 0 rgba(46,230,168,.75),0 6px 20px rgba(0,0,0,.28)}
+.stats .stat:nth-child(2){box-shadow:inset 0 3px 0 rgba(96,165,250,.8),0 6px 20px rgba(0,0,0,.28)}
+.stats .stat:nth-child(3){box-shadow:inset 0 3px 0 rgba(192,132,252,.8),0 6px 20px rgba(0,0,0,.28)}
+.stats .stat:nth-child(4){box-shadow:inset 0 3px 0 rgba(251,191,36,.8),0 6px 20px rgba(0,0,0,.28)}
+.stats .stat:nth-child(5){box-shadow:inset 0 3px 0 rgba(248,113,113,.8),0 6px 20px rgba(0,0,0,.28)}
+.stats .stat:hover{box-shadow:inset 0 3px 0 rgba(46,230,168,.9),var(--shadow)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(.75)}
+tbody tr{transition:background .18s}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none!important}
+tr.lead-blocked{opacity:.65}
+.queueitem,.queue-card,.template,.quick-action{background:#0f1726;border-color:var(--line-soft)}
+.queueitem p,.template p{color:var(--muted)}
+.queue-meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;margin-top:6px;color:var(--muted)}
+.quick-action span{font-size:21px;color:var(--green)}
+.quick-action small{font-size:10px;color:var(--muted)}
+.settings-card p,.settings-info p{font-size:13px;line-height:1.65;color:var(--muted)}
+.template .tpl-preview{white-space:pre-wrap;border:1px dashed var(--line);border-radius:10px;padding:11px;font-size:12px;margin:10px 0;background:#0b111c;border-color:#2a3850;color:#cbd8e8}
+.chart-track{height:9px;border-radius:20px;overflow:hidden;background:#0b111c}
+.runner .msg,.runner textarea.msg-edit{background:#0b111c;border-color:#2a3850;color:#e6eef7}
+.progress-track{height:8px;border-radius:20px;overflow:hidden;margin:12px 0 4px;background:#0b111c}
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:16px;z-index:5;background:rgba(3,6,11,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+@media(max-width:640px){
+  button{min-height:44px}
+  button.small{min-height:40px}
+  input,select,textarea{font-size:16px}
+  .stat strong{color:#fff}
+  .runner-actions .primary{flex-basis:100%}
+  .toast{bottom:16px;width:calc(100vw - 28px)}
+}
+.sales-stats{grid-template-columns:repeat(5,minmax(0,1fr))}
+.sale-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px;background:#0d1510;border:1px solid var(--line);border-radius:12px;margin-bottom:9px}
+.sale-row strong{display:block}
+@media(max-width:1100px){.sales-stats{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.sales-stats{grid-template-columns:repeat(2,1fr)}.sale-row{align-items:flex-start}}
+.brand{font-size:22px;font-weight:850;letter-spacing:-1px;color:#fff;display:flex;align-items:center;gap:11px;padding:4px 10px 26px}
+.brand-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.brand-main{display:block;font-size:19px;font-weight:900;letter-spacing:-.5px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.profile-hero{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.profile-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.profile-form{margin-top:20px}
+@media(max-width:640px){.profile-hero{gap:16px}.profile-avatar{width:88px;height:88px;flex-basis:88px;font-size:34px}.profile-hero h2{font-size:23px}}
+.sale-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.ic{width:17px;height:17px;flex:0 0 auto}
+.quick-action{gap:5px;text-align:left;min-height:100px;background:#0d1510;display:grid;justify-items:start}
+.quick-action .ic{width:22px;height:22px}
+.settings-icon .ic{width:20px;height:20px}
+.dialoghead button{padding:8px}
+details.more summary::-webkit-details-marker,details.more-fields summary::-webkit-details-marker{display:none}
+details.more[open] summary:after,details.more-fields[open] summary:after{content:" −"}
+details.more p{color:var(--muted);font-size:12.5px;line-height:1.6;margin:9px 0 2px}
+details.more-fields{grid-column:1/-1;margin-top:2px}
+.toolbar::-webkit-scrollbar{display:none}
+.toolbar input{flex:1 0 170px;max-width:260px;border-radius:99px}
+.toolbar select{flex:0 0 auto;width:auto;border-radius:99px;padding:9px 34px 9px 14px;font-weight:650;cursor:pointer}
+@media(max-width:640px){
+  .toolbar input{flex-basis:150px}
+  #fila .top .actions .start-queue{flex:1.4}
+  .settings-card{min-height:0}
+}
+.actions,.toolbar,.runner-actions,.sale-actions{gap:10px}
+.top .actions .primary,.start-queue{min-height:46px;padding:11px 20px;font-size:14.5px}
+.toolbar select,.toolbar input{min-height:44px}
+.hint{font-size:11px;margin-top:12px;color:var(--muted)}
+.stats-extra .stat:hover{box-shadow:none;border-color:transparent}
+.stats-extra .stat:after{display:none}
+.stats-extra .stat-foot{font-size:10.5px}
+.profile-avatar{width:112px;height:112px;flex:0 0 112px;display:grid;place-items:center;color:#06231a;font-size:44px;font-weight:900;overflow:hidden;box-shadow:0 12px 34px rgba(46,230,168,.18);border-radius:26px;border:1px solid rgba(46,230,168,.35);background:#0d1320}
+.brand-sub{display:block;font-size:8.5px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--faint);opacity:1}
+.empty p{margin:0;color:var(--muted)}
+@media(max-width:640px){
+  .top .sub{white-space:normal}
+  .stats-extra .stat:nth-child(3){border-left:0}
+  .stats-extra .stat:nth-child(n+3){border-top:1px solid var(--line-soft)}
+  .quick-actions{grid-template-columns:repeat(3,1fr)}
+  .quick-action{min-height:84px;padding:12px}
+  .quick-action small{display:none}
+}
+::selection{background:#2A3038;color:var(--text)}
+*{box-sizing:border-box;scrollbar-color:#343B44 transparent}
+::-webkit-scrollbar-thumb{border-radius:99px;border:2px solid var(--bg);background:#343B44;border-color:var(--bg)}
+body{margin:0;font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;background-image:radial-gradient(ellipse at 78% -12%,#254b32 0,transparent 36%),radial-gradient(ellipse at 0% 45%,#14241a 0,transparent 28%),var(--bg);background:var(--bg);color:var(--text);font-size:15px;line-height:1.45}
+.side{padding:24px 16px;position:sticky;top:0;height:100vh;border-right-color:var(--line-soft);background:var(--panel);border-right:1px solid var(--line)}
+.brand-main,.brand span{color:var(--text);text-shadow:none}
+.brand-sub,.side-note{color:var(--muted)}
+.brand-avatar,.profile-avatar{background:var(--panel2);border:1px solid var(--line);color:var(--text);box-shadow:none}
+.nav{display:grid;gap:12px}
+.nav button{text-align:left;background:transparent;border-color:transparent;font-weight:600;justify-content:flex-start;min-height:44px;padding:10px 16px;border-radius:10px;color:var(--muted)}
+.nav button.active{background:rgba(46,229,157,.12);color:var(--green);border-color:rgba(46,229,157,.38);box-shadow:inset 3px 0 0 var(--green)}
+main{max-width:1500px;width:100%;margin:auto;padding:24px clamp(20px,3vw,40px)}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:24px}
+.top .eyebrow{display:block;font-weight:750;font-size:11px;line-height:1.3;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.top h1{display:block;letter-spacing:-.6px;font-size:28px;font-weight:700;line-height:1.2;color:var(--text);margin:0 0 6px}
+.top .sub{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62ch;font-size:14px;line-height:1.45;color:var(--muted)}
+.actions,.toolbar,.runner-actions,.sale-actions,.formgrid,.quick-actions,.status-chart{gap:12px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.stat,.card{border-radius:var(--radius);border-color:var(--line-soft);background:var(--panel);border:1px solid var(--line);padding:22px;box-shadow:0 6px 20px rgba(0,0,0,.20)}
+.stat:hover,.card:hover{border-color:#343B44;box-shadow:var(--shadow)}
+.stats .stat,.stats .stat:nth-child(2),.stats .stat:nth-child(3),.stats .stat:nth-child(4),.stats .stat:nth-child(5),.stats .stat:hover{box-shadow:0 6px 20px rgba(0,0,0,.20)}
+.stat:after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;right:-28px;bottom:-48px;background:rgba(46,230,168,.07);display:none}
+.stat strong{display:block;margin-top:6px;letter-spacing:-1px;font-size:28px;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--text)}
+.stats-extra{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:var(--radius);overflow:hidden;background:var(--panel);border:1px solid var(--line);margin:0 0 20px}
+.stats-extra .stat{border-radius:0;background:transparent;border:0;padding:16px 20px;box-shadow:none}
+.stats-extra .stat+.stat{border-left:1px solid var(--line)}
+.stats-extra .stat strong{margin-top:3px;font-size:24px}
+.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,.8fr);gap:20px}
+.dashboard-bottom{margin-top:20px}
+.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.settings-info{margin-top:20px}
+.card h2,.dialoghead h2,.runner h2,.queue-card h3{color:var(--text)}
+.muted,.field label,.hint,.stat small,.stat-foot,.settings-card p,.settings-info p,.queueitem p,.template p,.queue-meta{color:var(--muted)}
+button.small{min-height:44px;padding:10px 16px;border-radius:10px;font-size:13px}
+button.primary{font-weight:800;background:var(--green);border-color:var(--green);color:var(--on-green);box-shadow:var(--glow)}
+button.primary:hover{background:#4BE8AD;border-color:#4BE8AD;color:var(--on-green);box-shadow:0 10px 28px rgba(46,229,157,.26)}
+button.small.primary{border:1px solid rgba(46,230,168,.42);font-weight:750;background:rgba(46,229,157,.12);border-color:rgba(46,229,157,.42);color:var(--green);box-shadow:none}
+button.small.primary:hover{background:rgba(46,229,157,.20);border-color:rgba(46,229,157,.58);color:var(--green);box-shadow:none}
+button.danger{background:transparent;border-color:rgba(217,119,119,.38);color:#E39A9A;box-shadow:none}
+button.danger:hover{background:rgba(217,119,119,.10);border-color:rgba(217,119,119,.58);color:#EFB3B3;box-shadow:none}
+.start-queue{font-size:15px;padding:13px 22px;letter-spacing:.4px;box-shadow:var(--glow)}
+input,select,textarea{width:100%;outline:none;border-color:#2a3850;min-height:44px;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:10px 14px}
+input::placeholder,textarea::placeholder{color:var(--muted)}
+input:focus,select:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(46,229,157,.16)}
+.toolbar{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px;margin-bottom:16px}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);background:rgba(255,255,255,.02)}
+th,td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--line);vertical-align:middle;border-bottom-color:var(--line)}
+tbody tr:hover{background:rgba(255,255,255,.025)}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:4px 8px;font-size:11px;font-weight:700;background:var(--panel2);border-color:var(--line);color:var(--muted)}
+.pill.new{color:#A9C6EA;background:rgba(127,168,217,.12);border-color:rgba(127,168,217,.42)}
+.pill.contato{color:#E8C47C;background:rgba(217,164,65,.12);border-color:rgba(217,164,65,.42)}
+.pill.proposta{color:#C4B2DE;background:rgba(165,139,199,.12);border-color:rgba(165,139,199,.42)}
+.pill.fechado{color:#D7DEE8;background:rgba(215,222,232,.10);border-color:rgba(215,222,232,.38)}
+.pill.perdido{color:#E8AAAA;background:rgba(217,119,119,.11);border-color:rgba(217,119,119,.42)}
+.pill.bloqueado{text-transform:uppercase;letter-spacing:.5px;color:#EFB3B3;background:rgba(217,119,119,.18);border-color:rgba(217,119,119,.62)}
+.overdue{font-weight:700;color:#E8AAAA!important}
+.queueitem,.queue-card,.template,.quick-action,.sale-row{background:var(--panel2);border:1px solid var(--line);padding:20px}
+.queueitem:hover,.queue-card:hover,.template:hover{border-color:#343B44;box-shadow:0 10px 24px rgba(0,0,0,.26)}
+.queue-meta b{font-weight:600;color:var(--text)}
+.quick-action span,.quick-action .ic,.settings-icon{color:var(--muted)}
+.quick-action:hover{border-color:#343B44}
+.settings-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;font-size:20px;margin-bottom:12px;color:var(--muted);background:var(--panel2);border:1px solid var(--line)}
+.template .tpl-preview,.runner .msg,.runner textarea.msg-edit{background:var(--bg);border-color:var(--line);color:var(--text)}
+.empty{text-align:center;border:1px dashed var(--line);border-radius:12px;display:grid;justify-items:center;gap:12px;background:transparent;border-color:var(--line);color:var(--muted);padding:24px}
+details.more,details.more-fields{margin-top:10px;border:1px solid var(--line-soft);border-radius:12px;background:var(--panel2);border-color:var(--line);padding:14px 16px}
+details.more summary,details.more-fields summary{cursor:pointer;font-weight:700;font-size:12.5px;list-style:none;color:var(--text)}
+details.more summary:hover,details.more-fields summary:hover{color:var(--text)}
+details.more summary:after,details.more-fields summary:after{content:" +";color:var(--muted)}
+.chart-track,.progress-track{background:var(--bg)}
+.chart-fill{height:100%;width:0;border-radius:20px;animation:growbar .8s var(--ease) forwards;background:var(--blue)}
+.chart-row:nth-child(2) .chart-fill{background:var(--yellow)}
+.chart-row:nth-child(3) .chart-fill{background:var(--violet)}
+.chart-row:nth-child(4) .chart-fill{background:#C9D1D9}
+.chart-row:nth-child(5) .chart-fill{background:var(--red)}
+.runner{border-radius:var(--radius);display:none;border-color:rgba(46,230,168,.45);background:var(--panel);border:1px solid var(--line);padding:22px;margin-bottom:20px;box-shadow:var(--shadow)}
+.runner-pos{font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted)}
+.progress-fill{height:100%;border-radius:20px;transition:width .4s var(--ease);background:var(--green);box-shadow:0 0 12px rgba(46,229,157,.35)}
+.dialog{width:min(620px,100%);max-height:90vh;overflow:auto;border-radius:18px;border-color:#2e3d57;box-shadow:0 28px 70px rgba(0,0,0,.6);background:var(--panel);border:1px solid var(--line);padding:24px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);padding:12px 18px;border-radius:12px;z-index:20;opacity:0;transition:.35s var(--ease);max-width:90vw;text-align:center;box-shadow:var(--shadow);background:var(--panel);border:1px solid var(--line);color:var(--text)}
+.sale-value{font-weight:800;font-size:17px;white-space:nowrap;color:var(--text);font-variant-numeric:tabular-nums}
+.profile-brand-line{font-weight:800;letter-spacing:.4px;color:var(--muted)}
+.profile-hero h2{margin:0 0 4px;letter-spacing:-.6px;font-size:28px;line-height:1.2;color:var(--text)}
+@media(max-width:900px){
+  .side{height:auto;position:relative;padding:13px 15px;border-right:0;border-bottom-color:var(--line-soft);background:var(--panel);border-bottom:1px solid var(--line)}
+  .nav button{white-space:nowrap;background:var(--panel2);border-color:var(--line)}
+  .nav button.active{background:rgba(46,229,157,.12);box-shadow:inset 0 -3px 0 var(--green)}
+}
+@media(max-width:640px){
+  body{font-size:14px}
+  main{padding:20px 16px 32px}
+  .top{gap:8px;margin-bottom:20px}
+  .top h1{font-size:24px}
+  .actions,.toolbar,.runner-actions,.sale-actions,.nav,.formgrid,.quick-actions,.status-chart,.stats{gap:8px}
+  .layout,.settings-grid{gap:16px}
+  .stats{margin-bottom:16px}
+  .stats-extra{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:16px}
+  .dashboard-bottom{margin-top:16px}
+  .stat,.card,.runner,.dialog{padding:16px}
+  .stats-extra .stat{padding:16px}
+  .queueitem,.queue-card,.template,.quick-action,.sale-row{padding:16px}
+  button,button.small{padding:10px 16px}
+  #leads .top .actions,#fila .top .actions{position:sticky;top:10px;z-index:4;width:100%;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line-soft);border-radius:14px;box-shadow:var(--shadow);background:rgba(24,27,31,.94);border-color:var(--line);padding:8px}
+}
+:root{--ease:cubic-bezier(.2,.85,.25,1);
+  color-scheme:dark;
+  --bg:#121417;
+  --panel:#181B1F;
+  --panel2:#1E2228;
+  --panel3:#242932;
+  --line:#262B31;
+  --line-soft:#262B31;
+  --text:#F3F5F7;
+  --muted:#9AA3AE;
+  --faint:#9AA3AE;
+  --green:#2EE59D;
+  --green-strong:#2EE59D;
+  --green2:rgba(46,229,157,.12);
+  --on-green:#0B120F;
+  --blue:#7FA8D9;
+  --yellow:#D9A441;
+  --violet:#A58BC7;
+  --red:#D97777;
+  --radius:14px;
+  --shadow:0 14px 34px rgba(0,0,0,.32);
+  --glow:0 8px 24px rgba(46,229,157,.20);--snap-ease:cubic-bezier(0.22,1,0.36,1)}
+.brand-avatar{flex:0 0 40px;display:grid;place-items:center;color:#06231a;font-size:17px;font-weight:900;overflow:hidden;width:46px;height:46px;flex-basis:46px;border-radius:13px;border:1px solid rgba(46,230,168,.35);background:#0d1320;animation:snapLogo 360ms var(--snap-ease) both}
+.brand-text{min-width:0;line-height:1.15;animation:snapLogo 340ms var(--snap-ease) 40ms both}
+@keyframes snapLogo{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.snap-item{animation:snapReveal 300ms var(--snap-ease) both;animation-delay:var(--snap-delay,0ms)}
+@keyframes snapReveal{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.runner.show{display:block;animation:snapReveal 300ms var(--snap-ease) both}
+button{cursor:pointer;position:relative;overflow:hidden;box-shadow:0 2px 0 #0002;border-color:#2e3d57;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:10px 18px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);color:var(--text);transition:transform 180ms var(--snap-ease),opacity 180ms var(--snap-ease)}
+button:hover{background:var(--panel3);border-color:#343B44;color:var(--text);box-shadow:0 8px 20px rgba(0,0,0,.28);transform:translateY(-1px)}
+button:active{transform:scale(.98)}
+.nav button:hover{box-shadow:none;background:var(--panel2);color:var(--text);border-color:var(--line);transform:none}
+@media(prefers-reduced-motion:reduce){
+  .brand-avatar,.brand-text,.snap-item,.runner.show{animation:none!important;opacity:1!important;transform:none!important}
+  button{transition:none!important}
+  button:hover,button:active{transform:none!important}
+}
+.pf-splash{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,rgba(46,229,157,.15),transparent 46%),#121417;cursor:pointer;opacity:1;visibility:visible;transition:opacity 300ms var(--snap-ease),visibility 300ms;animation:pfSplashFallback 300ms var(--snap-ease) 5100ms forwards;overflow:hidden}
+.pf-splash.done{opacity:0;visibility:hidden;pointer-events:none}
+@keyframes pfSplashFallback{to{opacity:0;visibility:hidden;pointer-events:none}}
+.pf-splash-inner{display:flex;flex-direction:column;align-items:center;text-align:center;padding:16px;width:100%}
+.pf-scene{width:min(560px,94vw);height:auto;display:block}
+.pf-scene text{font-family:inherit}
+.pf-bld{transform-box:fill-box;transform-origin:50% 100%;animation:pfBld 900ms var(--snap-ease) both}
+.pf-b2{animation-delay:180ms}.pf-b3{animation-delay:360ms}.pf-b4{animation-delay:540ms}
+@keyframes pfBld{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.pf-win{opacity:.12;animation:pfWin 520ms ease both;animation-delay:650ms}
+.pf-w1{animation-delay:950ms}.pf-w2{animation-delay:1250ms}.pf-w3{animation-delay:1550ms}.pf-w4{animation-delay:1850ms}
+@keyframes pfWin{0%{opacity:.12}55%{opacity:.55}100%{opacity:1}}
+.pf-ground{stroke-dasharray:520;stroke-dashoffset:520;animation:pfGround 1100ms var(--snap-ease) 200ms both}
+@keyframes pfGround{to{stroke-dashoffset:0}}
+.pf-trail{stroke-dasharray:6 8;opacity:0;animation:pfTrail 2000ms ease 750ms both}
+.pf-spark{opacity:0;transform-box:fill-box;transform-origin:50% 50%;animation:pfSpark 700ms ease both}
+.pf-s1{animation-delay:1150ms}.pf-s2{animation-delay:1550ms}.pf-s3{animation-delay:1950ms}.pf-s4{animation-delay:2300ms}
+@keyframes pfSpark{0%{opacity:0;transform:scale(.3)}45%{opacity:1;transform:scale(1.25)}100%{opacity:0;transform:scale(.5) translateY(-8px)}}
+@keyframes pfTrail{0%{opacity:0;stroke-dashoffset:60}35%{opacity:.75}80%{opacity:.75}100%{opacity:0;stroke-dashoffset:0}}
+.pf-browser{transform-box:fill-box;transform-origin:50% 50%;animation:pfFly 1950ms var(--snap-ease) 750ms both;filter:drop-shadow(0 14px 26px rgba(0,0,0,.5))}
+@keyframes pfFly{0%{opacity:0;transform:translate(-205px,-46px) rotate(-9deg) scale(.78)}14%{opacity:1}38%{transform:translate(-132px,-104px) rotate(5deg) scale(.9)}62%{transform:translate(-58px,-88px) rotate(-3deg) scale(.97)}84%{transform:translate(5px,5px) rotate(-1.5deg) scale(1.04)}100%{opacity:1;transform:translate(0,0) rotate(0) scale(1)}}
+.pf-person{animation:pfPersonL 1150ms var(--snap-ease) 1750ms both}
+.pf-p2{animation-name:pfPersonR}
+@keyframes pfPersonL{0%{opacity:0;transform:translate(-78px,10px)}35%{opacity:1}72%{transform:translate(-8px,-3px)}100%{opacity:1;transform:translate(0,0)}}
+@keyframes pfPersonR{0%{opacity:0;transform:translate(78px,10px)}35%{opacity:1}72%{transform:translate(8px,-3px)}100%{opacity:1;transform:translate(0,0)}}
+.pf-arm{transform-box:fill-box;transform-origin:0% 50%;animation:pfShake 330ms ease-in-out 2920ms 3 alternate}
+.pf-arm2{transform-origin:100% 50%}
+@keyframes pfShake{from{transform:rotate(0deg)}to{transform:rotate(-9deg)}}
+.pf-check{transform-box:fill-box;transform-origin:50% 50%;animation:pfPop 520ms var(--snap-ease) 2820ms both}
+.pf-check path{stroke-dasharray:34;stroke-dashoffset:34;animation:pfDraw 420ms ease 2980ms both}
+.pf-bubble{transform-box:fill-box;transform-origin:20% 100%;animation:pfBubble 560ms var(--snap-ease) 3050ms both}
+@keyframes pfBubble{0%{opacity:0;transform:translateY(10px) scale(.7)}65%{opacity:1;transform:translateY(-3px) scale(1.06)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes pfPop{0%{opacity:0;transform:scale(.4)}70%{opacity:1;transform:scale(1.18)}100%{opacity:1;transform:scale(1)}}
+@keyframes pfDraw{to{stroke-dashoffset:0}}
+.pf-coin{animation:pfCoin 950ms ease-in both}
+.pf-c1{animation-delay:3220ms}.pf-c2{animation-delay:3380ms}.pf-c3{animation-delay:3540ms}.pf-c4{animation-delay:3700ms}.pf-c5{animation-delay:3860ms}.pf-c6{animation-delay:4000ms}
+@keyframes pfCoin{0%{opacity:0;transform:translateY(-64px) rotate(-14deg)}22%{opacity:1}78%{opacity:1}100%{opacity:0;transform:translateY(64px) rotate(16deg)}}
+.pf-sale{transform-box:fill-box;transform-origin:50% 50%;animation:pfSale 700ms var(--snap-ease) 3300ms both}
+@keyframes pfSale{0%{opacity:0;transform:translateY(18px) scale(.8)}55%{opacity:1;transform:translateY(-4px) scale(1.07)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.pf-splash-brand{display:flex;align-items:center;gap:14px;margin-top:2px;animation:pfSplashRise 650ms var(--snap-ease) 4050ms both}
+.pf-splash-logo{width:52px;height:52px;border-radius:14px;overflow:hidden;animation:pfLogoGlow 900ms ease-in-out 4050ms 2 alternate}
+@keyframes pfLogoGlow{from{box-shadow:0 0 0 1px rgba(46,229,157,.35),0 10px 30px rgba(46,229,157,.25)}to{box-shadow:0 0 0 2px rgba(46,229,157,.75),0 12px 44px rgba(46,229,157,.55)}}
+.pf-splash-logo img{width:100%;height:100%;display:block;object-fit:cover}
+.pf-splash-name{font-size:clamp(28px,6vw,42px);line-height:1;font-weight:850;letter-spacing:.13em;color:#f3f5f7;text-align:left}
+.pf-splash-name span{color:#2ee59d}
+.pf-splash-sub{margin-top:5px;font-size:10px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:#9aa3ae;text-align:left}
+@keyframes pfSplashRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.pf-splash-hint{margin-top:16px;font-size:11px;color:#9aa3ae;opacity:.75;animation:pfSplashRise 500ms var(--snap-ease) 1100ms both}
+.pf-progress{width:min(320px,70vw);height:3px;margin-top:14px;border-radius:99px;background:#262b31;overflow:hidden}
+.pf-progress i{display:block;height:100%;width:0;border-radius:99px;background:#2ee59d;animation:pfProgress 4700ms linear both}
+@keyframes pfProgress{to{width:100%}}
+@media(prefers-reduced-motion:reduce){.pf-splash{display:none!important}}
+.backup-note{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0 0 20px;color:var(--muted);font-size:13.5px;line-height:1.5}
+.backup-note span{flex:1;min-width:220px}
+.runner textarea.note-edit{width:100%;min-height:56px;resize:vertical;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0 4px;color:var(--text);line-height:1.5;font:inherit}
+@media(max-width:640px){
+  .backup-note{margin-bottom:16px}
+  .tablewrap{overflow:visible}
+  table.lead-table{min-width:0;width:100%}
+  table.lead-table thead{display:none}
+  table.lead-table tbody{display:grid;gap:10px}
+  table.lead-table tr{display:grid;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px}
+  table.lead-table tr.lead-blocked{opacity:.65}
+  table.lead-table td{display:block;border:0;padding:0}
+  table.lead-table td::before{content:attr(data-label);display:block;color:var(--muted);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}
+  table.lead-table td[data-label="Empresa"]::before{display:none}
+  table.lead-table td .actions{justify-content:flex-start}
+  table.lead-table td .actions button{flex:1 1 auto}
+}
+</style>
+</head>
+<body>
+<div class="pf-splash" id="pfSplash" aria-hidden="true" title="Carregando...">
+  <div class="pf-splash-inner">
+    <svg class="pf-scene" viewBox="0 0 560 348" role="img" aria-label="Site voando até uma empresa, venda fechada e dinheiro caindo">
+      <circle cx="66" cy="42" r="2.4" fill="#9aa3ae" opacity=".7"/><circle cx="492" cy="34" r="2.4" fill="#2ee59d" opacity=".8"/><circle cx="448" cy="72" r="1.8" fill="#9aa3ae" opacity=".6"/>
+      <g class="pf-bld pf-b1"><rect x="34" y="150" width="72" height="142" rx="7" fill="#181b1f" stroke="#262b31"/><rect class="pf-win" x="50" y="170" width="11" height="15" rx="2" fill="#2ee59d"/><rect class="pf-win pf-w1" x="72" y="170" width="11" height="15" rx="2" fill="#f5c542"/><rect class="pf-win pf-w2" x="50" y="200" width="11" height="15" rx="2" fill="#f5c542"/><rect class="pf-win pf-w3" x="72" y="200" width="11" height="15" rx="2" fill="#f5c542"/><rect class="pf-win" x="50" y="230" width="11" height="15" rx="2" fill="#f5c542"/><rect class="pf-win pf-w1" x="72" y="230" width="11" height="15" rx="2" fill="#2ee59d"/><rect class="pf-win pf-w2" x="50" y="260" width="11" height="15" rx="2" fill="#2ee59d"/><rect class="pf-win pf-w3" x="72" y="260" width="11" height="15" rx="2" fill="#f5c542"/></g>
+      <g class="pf-bld pf-b2"><rect x="122" y="84" width="88" height="208" rx="7" fill="#181b1f" stroke="#262b31"/><rect class="pf-win" x="140" y="106" width="11" height="15" rx="2" fill="#2ee59d"/><rect class="pf-win pf-w1" x="162" y="106" width="11" height="15" rx="2" fill="#f5c542"/><rect class="pf-win pf-w2" x="184" y="106" width="11" height="15" rx="2" fill="#f5c542"/><rect class="pf-win pf-w3" x="140" y="136" width="11" height="15" rx="2" fill="#f5c542"/><rect class="pf-win" x="162" y="136" width="11" height="15" rx="2" fill="#f5c542"/><rect class="pf-win pf-w1" x="184" y="136" width="11" height="15" rx="2" fill="#2ee59d"/><rect class="pf-win pf-w2" x="140" y="166" width="11" height="15" rx="2" fill="#f5c542"/><rect class="pf-win pf-w3" x="162" y="166" width="11" height="15" rx="2" fill="#2ee59d"/><rect class="pf-win" x="184" y="166" width="11" height="15" rx="2" fill="#f5c542"/><rect class="pf-win pf-w1" x="140" y="196" width="11" height="15" rx="2" fill="#2ee59d"/><rect class="pf-win pf-w2" x="162" y="196" width="11" height="15" rx="2" fill="#f5c542"/><rect class="pf-win pf-w3" x="184" y="196" width="11" height="15" rx="2" fill="#f5c542"/><rect class="pf-win" x="140" y="226" width="11" height="15" rx="2" fill="#f5c542"/><rect class="pf-win pf-w1" x="162" y="226" width="11" height="15" rx="2" fill="#f5c542"/><rect class="pf-win pf-w2" x="184" y="226" width="11" height="15" rx="2" fill="#2ee59d"/><rect class="pf-win pf-w3" x="140" y="256" width="11" height="15" rx="2" fill="#f5c542"/><rect class="pf-win" x="162" y="256" width="11" height="15" rx="2" fill="#2ee59d"/><rect class="pf-win pf-w1" x="184" y="256" width="11" height="15" rx="2" fill="#f5c542"/></g>
+      <g class="pf-bld pf-b3"><rect x="352" y="102" width="94" height="190" rx="7" fill="#1b2026" stroke="#2ee59d" stroke-opacity=".45"/><rect class="pf-win" x="370" y="124" width="11" height="15" rx="2" fill="#2ee59d"/><rect class="pf-win pf-w1" x="392" y="124" width="11" height="15" rx="2" fill="#f5c542"/><rect class="pf-win pf-w2" x="414" y="124" width="11" height="15" rx="2" fill="#f5c542"/><rect class="pf-win pf-w3" x="370" y="154" width="11" height="15" rx="2" fill="#f5c542"/><rect class="pf-win" x="392" y="154" width="11" height="15" rx="2" fill="#f5c542"/><rect class="pf-win pf-w1" x="414" y="154" width="11" height="15" rx="2" fill="#2ee59d"/><rect class="pf-win pf-w2" x="370" y="184" width="11" height="15" rx="2" fill="#f5c542"/><rect class="pf-win pf-w3" x="392" y="184" width="11" height="15" rx="2" fill="#2ee59d"/><rect class="pf-win" x="414" y="184" width="11" height="15" rx="2" fill="#f5c542"/><rect class="pf-win pf-w1" x="370" y="214" width="11" height="15" rx="2" fill="#2ee59d"/><rect class="pf-win pf-w2" x="392" y="214" width="11" height="15" rx="2" fill="#f5c542"/><rect class="pf-win pf-w3" x="414" y="214" width="11" height="15" rx="2" fill="#f5c542"/><rect class="pf-win" x="370" y="244" width="11" height="15" rx="2" fill="#f5c542"/><rect class="pf-win pf-w1" x="392" y="244" width="11" height="15" rx="2" fill="#f5c542"/><rect class="pf-win pf-w2" x="414" y="244" width="11" height="15" rx="2" fill="#2ee59d"/><rect x="386" y="252" width="26" height="40" rx="4" fill="#121417" stroke="#262b31"/></g>
+      <g class="pf-bld pf-b4"><rect x="462" y="156" width="68" height="136" rx="7" fill="#181b1f" stroke="#262b31"/><rect class="pf-win" x="477" y="176" width="11" height="15" rx="2" fill="#2ee59d"/><rect class="pf-win pf-w1" x="499" y="176" width="11" height="15" rx="2" fill="#f5c542"/><rect class="pf-win pf-w2" x="477" y="206" width="11" height="15" rx="2" fill="#f5c542"/><rect class="pf-win pf-w3" x="499" y="206" width="11" height="15" rx="2" fill="#f5c542"/><rect class="pf-win" x="477" y="236" width="11" height="15" rx="2" fill="#f5c542"/><rect class="pf-win pf-w1" x="499" y="236" width="11" height="15" rx="2" fill="#2ee59d"/><rect class="pf-win pf-w2" x="477" y="266" width="11" height="15" rx="2" fill="#2ee59d"/><rect class="pf-win pf-w3" x="499" y="266" width="11" height="15" rx="2" fill="#f5c542"/></g>
+      <path class="pf-trail" d="M52 96 Q150 18 238 92" fill="none" stroke="#2ee59d" stroke-width="3" stroke-linecap="round"/>
+      <g fill="#2ee59d"><circle class="pf-spark pf-s1" cx="96" cy="58" r="4"/><circle class="pf-spark pf-s2" cx="152" cy="34" r="3.2"/><circle class="pf-spark pf-s3" cx="208" cy="52" r="4"/><circle class="pf-spark pf-s4" cx="252" cy="78" r="3.2"/></g>
+      <g class="pf-browser">
+        <rect x="232" y="86" width="104" height="74" rx="11" fill="#f3f5f7"/>
+        <path d="M232 97a11 11 0 0 1 11-11h82a11 11 0 0 1 11 11v9H232z" fill="#262b31"/>
+        <circle cx="246" cy="96" r="3.4" fill="#ff6b6b"/><circle cx="258" cy="96" r="3.4" fill="#f5c542"/><circle cx="270" cy="96" r="3.4" fill="#2ee59d"/>
+        <rect x="246" y="118" width="48" height="8" rx="4" fill="#121417"/><rect x="246" y="132" width="76" height="6" rx="3" fill="#9aa3ae"/>
+        <rect x="246" y="144" width="40" height="11" rx="5.5" fill="#2ee59d"/>
+      </g>
+      <g class="pf-check"><circle cx="344" cy="92" r="19" fill="#2ee59d"/><path d="M334 92l7 7 14-15" fill="none" stroke="#0b120f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <g class="pf-bubble"><rect x="368" y="112" width="96" height="34" rx="17" fill="#f3f5f7"/><path d="M384 144l-6 14 20-12z" fill="#f3f5f7"/><text x="416" y="134" text-anchor="middle" font-size="16" font-weight="850" fill="#121417">Fechado!</text></g>
+      <g class="pf-person pf-p1" stroke="#f3f5f7" stroke-width="6" stroke-linecap="round" fill="none">
+        <circle cx="252" cy="216" r="13" fill="#f3f5f7" stroke="none"/><path d="M252 232v34M252 266l-15 27M252 266l15 27"/>
+        <g class="pf-arm"><path d="M252 242l30 12"/></g><path d="M252 242l-20 16"/>
+      </g>
+      <g class="pf-person pf-p2" stroke="#2ee59d" stroke-width="6" stroke-linecap="round" fill="none">
+        <circle cx="318" cy="216" r="13" fill="#2ee59d" stroke="none"/><path d="M318 232v34M318 266l-15 27M318 266l15 27"/>
+        <g class="pf-arm pf-arm2"><path d="M318 242l-30 12"/></g><path d="M318 242l20 16"/>
+      </g>
+      <g font-size="13" font-weight="850" text-anchor="middle">
+        <g class="pf-coin pf-c1"><circle cx="214" cy="172" r="13" fill="#f5c542"/><text x="214" y="177" fill="#7a5410">R$</text></g>
+        <g class="pf-coin pf-c2"><circle cx="252" cy="158" r="15" fill="#f5c542"/><text x="252" y="163" fill="#7a5410">R$</text></g>
+        <g class="pf-coin pf-c3"><circle cx="290" cy="172" r="13" fill="#f5c542"/><text x="290" y="177" fill="#7a5410">R$</text></g>
+        <g class="pf-coin pf-c4"><circle cx="326" cy="160" r="11" fill="#f5c542"/><text x="326" y="165" fill="#7a5410">R$</text></g>
+        <g class="pf-coin pf-c5"><circle cx="184" cy="186" r="11" fill="#f5c542"/><text x="184" y="191" fill="#7a5410">R$</text></g>
+        <g class="pf-coin pf-c6"><circle cx="348" cy="188" r="10" fill="#f5c542"/><text x="348" y="193" fill="#7a5410">R$</text></g>
+      </g>
+      <g class="pf-sale"><rect x="376" y="208" width="148" height="36" rx="18" fill="#2ee59d"/><text id="pfSaleCount" x="450" y="232" text-anchor="middle" font-size="17" font-weight="850" fill="#0b120f">+ R$ 0</text></g>
+      <line class="pf-ground" x1="20" y1="294" x2="540" y2="294" stroke="#262b31" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+    <div class="pf-splash-brand">
+      <div class="pf-splash-logo"><img alt="" data-default-logo></div>
+      <div><div class="pf-splash-name">PRIME<span>FLOW</span></div><div class="pf-splash-sub">CRM de Prospecção</div></div>
+    </div>
+    <div class="pf-progress" aria-hidden="true"><i></i></div>
+    <div class="pf-splash-hint">Carregando...</div>
+  </div>
+</div>
+<div class="app">
+<aside class="side">
+  <div class="brand"><div class="brand-avatar" id="brandAvatar"><img alt="Logo PRIMEFLOW" data-default-logo></div><div class="brand-text"><span class="brand-main" id="brandMain">PRIMEFLOW</span><span class="brand-sub" id="brandSub">CRM de Prospecção</span></div></div>
+  <nav class="nav">
+    <button class="active" data-view="dashboard"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg> Visão geral</button>
+    <button data-view="leads"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 5.9M18.5 14.9c1.7.8 2.5 2.4 2.5 5.1"/></svg> Leads</button>
+    <button data-view="fila"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg> Fila de contatos</button>
+    <button data-view="mensagens"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg> Mensagens personalizadas</button>
+    <button data-view="vendas"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H19a1 1 0 0 1 1 1v2"/><path d="M3 7.5V17a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-7a1 1 0 0 0-1-1H5.5A2.5 2.5 0 0 1 3 7.5Z"/><circle cx="16.5" cy="14.5" r="1.1" fill="currentColor" stroke="none"/></svg> Vendas</button>
+    <button data-view="perfil"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg> Perfil</button>
+    <button data-view="config"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h8M18 7h2M4 17h2M12 17h8"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg> Configurações</button>
+  </nav>
+  <div class="side-note">CRM local • Seus dados ficam neste navegador.</div>
+</aside>
+<main>
+  <section id="dashboard" class="section active">
+    <div class="top"><div><div class="eyebrow">Painel comercial</div><h1>Visão geral</h1><div class="sub">Acompanhe seus contatos e próximas ações.</div></div><div class="actions"><button class="primary" onclick="openLead()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Novo lead</button></div></div>
+    <div class="stats">
+      <div class="stat"><small>Total de leads</small><strong id="sTotal">0</strong></div>
+      <div class="stat"><small>Na fila</small><strong id="sQueue">0</strong></div>
+      <div class="stat"><small>Em negociação</small><strong id="sProposal">0</strong></div>
+      <div class="stat"><small>Fechados</small><strong id="sWon">0</strong></div>
+    </div>
+    <div class="stats stats-extra">
+      <div class="stat"><small>Novos leads</small><strong id="sNew">0</strong><span class="stat-foot">Aguardando primeiro contato</span></div>
+      <div class="stat"><small>Taxa de conversão</small><strong id="sConversion">0%</strong><span class="stat-foot">Fechados sobre o total</span></div>
+      <div class="stat"><small>Taxa em negociação</small><strong id="sNegotiation">0%</strong><span class="stat-foot">Propostas em andamento</span></div>
+      <div class="stat"><small>Contatos vencidos</small><strong id="sOverdue">0</strong><span class="stat-foot">Precisam de acompanhamento</span></div>
+    </div>
+    <div class="backup-note" id="backupNote" role="status"></div>
+    <div class="layout">
+      <div class="card"><div class="card-heading"><h2>Leads recentes</h2><span class="pill">Atividade</span></div><div id="recent"></div></div>
+      <div class="card"><div class="card-heading"><h2>Próximos contatos</h2><span class="pill">Fila</span></div><div id="nextQueue" class="queue"></div></div>
+    </div>
+    <div class="layout dashboard-bottom">
+      <div class="card"><h2>Distribuição por etapa</h2><div id="statusChart" class="status-chart"></div></div>
+      <div class="card"><h2>Atalhos</h2><div class="quick-actions">
+        <button class="quick-action" onclick="openLead()"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><b>Novo lead</b><small>Cadastrar empresa</small></button>
+        <button class="quick-action" onclick="setView('fila')"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span><b>Abrir fila</b><small>Ver próximos contatos</small></button>
+        <button class="quick-action" onclick="setView('config')"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11.5M6.5 10.5 12 16l5.5-5.5"/><path d="M4 20h16"/></svg></span><b>Backup</b><small>Exportar seus dados</small></button>
+      </div></div>
+    </div>
+  </section>
+  <section id="leads" class="section">
+    <div class="top"><div><div class="eyebrow">Base de prospecção</div><h1>Leads</h1><div class="sub">Cadastre empresas e acompanhe cada oportunidade.</div></div><div class="actions"><button onclick="document.getElementById('importCsvFile').click()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4.5M6.5 9.5 12 4l5.5 5.5"/><path d="M4 20h16"/></svg> Importar CSV</button><button class="primary" onclick="openLead()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Novo lead</button></div></div>
+    <div class="card"><div class="toolbar"><input id="search" placeholder="Buscar empresa, contato ou telefone..." oninput="renderLeads()"><select id="filter" onchange="renderLeads()"><option value="">Todos os status</option><option>Novo</option><option>Contatado</option><option>Proposta</option><option>Fechado</option><option>Perdido</option></select></div><div id="leadTable" class="tablewrap"></div></div>
+  </section>
+  <section id="fila" class="section">
+    <div class="top"><div><div class="eyebrow">Rotina de prospecção</div><h1>Fila de contatos</h1><div class="sub">Priorize quem precisa receber uma mensagem ou retorno.</div></div><div class="actions"><button class="primary start-queue" id="startQueueBtn" onclick="startQueue()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.8v14.4L19 12Z" fill="currentColor" stroke-linejoin="round"/></svg> INICIAR FILA</button><button onclick="document.getElementById('importCsvFile').click()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4.5M6.5 9.5 12 4l5.5 5.5"/><path d="M4 20h16"/></svg> Importar CSV</button><button onclick="openLead()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Adicionar lead</button></div></div>
+    <div class="stats queue-stats">
+      <div class="stat"><small>Prospecções de hoje</small><strong id="qProspectedToday">0</strong><span class="stat-foot">Empresas contatadas hoje</span></div>
+      <div class="stat"><small>Leads pendentes</small><strong id="qPending">0</strong><span class="stat-foot">Aguardando contato</span></div>
+      <div class="stat"><small>Mensagens enviadas hoje</small><strong id="qSentToday">0</strong><span class="stat-foot">Confirmadas manualmente</span></div>
+      <div class="stat"><small>Respostas recebidas</small><strong id="qReplies">0</strong><span class="stat-foot">Em proposta ou fechados</span></div>
+      <div class="stat"><small>Contatos atrasados</small><strong id="qOverdue">0</strong><span class="stat-foot">Acompanhamento vencido</span></div>
+    </div>
+    <div class="runner" id="queueRunner"></div>
+    <div class="card"><div class="toolbar"><input id="queueSearch" placeholder="Buscar por empresa..." oninput="renderQueue()"><select id="queueStatusFilter" onchange="renderQueue()"><option value="">Todos os status</option><option>Novo</option><option>Contatado</option><option>Proposta</option><option>Fechado</option><option>Perdido</option></select><select id="queueFilter" onchange="renderQueue()"><option value="">Todos os próximos contatos</option><option value="overdue">Atrasados</option><option value="today">Para hoje</option><option value="future">Futuros</option><option value="none">Sem data</option></select></div><div id="queueList" class="queue"></div></div>
+  </section>
+  <section id="mensagens" class="section">
+    <div class="top"><div><div class="eyebrow">Biblioteca comercial</div><h1>Mensagens personalizadas</h1><div class="sub">Cinco abordagens prontas, editáveis.</div></div><div class="actions"><button onclick="resetAllTemplates()">Restaurar modelos padrão</button></div></div>
+    <div class="card"><div id="templates"></div><div class="hint">Variáveis: {{empresa}} · {{contato}} · {{cidade}} · {{seu_nome}} — envio manual.</div><details class="more"><summary>Como funcionam as variáveis</summary><p>A cidade vem do campo Cidade / origem do cadastro ou do CSV, e {{seu_nome}} vem do nome salvo em Perfil. Se o perfil estiver sem nome, a frase de apresentação (ex.: “Aqui é {{seu_nome}}.”) some inteira, sem quebrar a mensagem. Contato ou cidade vazios também somem, sem deixar a variável aparecendo. Na fila, dá pra editar a mensagem de cada contato antes de abrir o WhatsApp.</p></details></div>
+  </section>
+  <section id="vendas" class="section">
+    <div class="top"><div><div class="eyebrow">Controle financeiro</div><h1>Vendas</h1><div class="sub">Acompanhe quanto você já vendeu e registre cada fechamento.</div></div><div class="actions"><button class="primary" onclick="openSale()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Adicionar saldo</button></div></div>
+    <div class="stats sales-stats">
+      <div class="stat"><small>Total vendido</small><strong id="vTotal">R$ 0,00</strong><span class="stat-foot">Saldo acumulado</span></div>
+      <div class="stat"><small>Número de vendas</small><strong id="vCount">0</strong><span class="stat-foot">Fechamentos registrados</span></div>
+      <div class="stat"><small>Ticket médio</small><strong id="vTicket">R$ 0,00</strong><span class="stat-foot">Valor médio por venda</span></div>
+      <div class="stat"><small>Vendas do mês</small><strong id="vMonth">R$ 0,00</strong><span class="stat-foot" id="vMonthCount">0 venda(s) neste mês</span></div>
+      <div class="stat"><small>Vendas de hoje</small><strong id="vToday">R$ 0,00</strong><span class="stat-foot" id="vTodayCount">0 venda(s) hoje</span></div>
+    </div>
+    <div class="card"><div class="card-heading"><h2>Vendas registradas</h2><span class="pill">Histórico</span></div><div id="salesList"></div><div class="hint">Dica: \"Venda concluída\" no lead soma aqui e fecha o lead.</div></div>
+  </section>
+    <section id="perfil" class="section">
+    <div class="top"><div><div class="eyebrow">Seu perfil</div><h1>Perfil</h1><div class="sub">Seu nome entra automaticamente nas mensagens personalizadas.</div></div></div>
+    <div class="card">
+      <div class="profile-hero">
+        <div class="profile-avatar" id="profileAvatar"><img alt="Logo PRIMEFLOW" data-default-logo></div>
+        <div>
+          <h2 id="profileNameDisplay">Seu nome</h2>
+          <div class="profile-brand-line" id="profileBrandDisplay">PRIMEFLOW — CRM de Prospecção</div>
+          <p class="muted" style="margin:8px 0 0">Ao salvar, {{seu_nome}} é atualizado na pré-visualização, na fila e no WhatsApp.</p>
+        </div>
+      </div>
+      <form id="profileForm" class="profile-form">
+        <div class="formgrid">
+          <div class="field"><label>Seu nome</label><input id="profileName" placeholder="Ex.: Seu nome"></div>
+        </div>
+        <div class="actions" style="justify-content:flex-end;margin-top:16px"><button class="primary" type="submit">Salvar perfil</button></div>
+      </form>
+    </div>
+    <div class="stats" style="margin-top:16px">
+      <div class="stat"><small>Leads cadastrados</small><strong id="pLeads">0</strong><span class="stat-foot">Na sua base de prospecção</span></div>
+      <div class="stat"><small>Vendas fechadas</small><strong id="pSales">0</strong><span class="stat-foot">Fechamentos registrados</span></div>
+      <div class="stat"><small>Total vendido</small><strong id="pTotal">R$ 0,00</strong><span class="stat-foot">Saldo acumulado</span></div>
+      <div class="stat"><small>Na fila</small><strong id="pQueue">0</strong><span class="stat-foot">Aguardando contato</span></div>
+    </div>
+  </section>
+  <section id="config" class="section">
+    <div class="top"><div><div class="eyebrow">Preferências e segurança dos dados</div><h1>Configurações</h1><div class="sub">Gerencie seus dados, backups e preferências do seu CRM.</div></div></div>
+    <div class="settings-grid">
+      <div class="card settings-card">
+        <div class="settings-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11.5M6.5 10.5 12 16l5.5-5.5"/><path d="M4 20h16"/></svg></div><h2>Exportar backup</h2>
+        <p>Cópia completa dos seus dados em JSON, pra restaurar depois.</p>
+        <p class="hint" id="lastBackupExport" style="margin:0 0 12px"></p>
+        <button class="primary" onclick="exportJSON()">Exportar backup JSON</button>
+      </div>
+      <div class="card settings-card">
+        <div class="settings-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 9v12"/></svg></div><h2>Exportar CSV</h2>
+        <p>Sua lista em CSV, pra Excel ou Google Planilhas.</p>
+        <button onclick="exportCSV()">Baixar planilha CSV</button>
+      </div>
+      <div class="card settings-card">
+        <div class="settings-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4.5M6.5 9.5 12 4l5.5 5.5"/><path d="M4 20h16"/></svg></div><h2>Importar CSV</h2>
+        <p>Formato empresa;telefone;cidade — repetido não entra.</p><details class="more"><summary>Detalhes da importação</summary><p>Aceita com ou sem cabeçalho. Telefone repetido (com ou sem +55, qualquer formatação) é identificado automaticamente e bloqueado. Ao importar, você vê os três números: adicionados, repetidos bloqueados e inválidos ignorados.</p></details>
+        <button onclick="document.getElementById('importCsvFile').click()">Selecionar arquivo CSV</button>
+      </div>
+      <div class="card settings-card">
+        <div class="settings-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4.5M6.5 9.5 12 4l5.5 5.5"/><path d="M4 20h16"/></svg></div><h2>Importar backup</h2>
+        <p>Restaure um backup: substituir ou mesclar.</p>
+        <input id="importFile" type="file" accept=".json,application/json" hidden onchange="importJSON(event)">
+        <button onclick="document.getElementById('importFile').click()">Selecionar arquivo JSON</button>
+      </div>
+      <div class="card settings-card">
+        <div class="settings-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div><h2>Seus dados</h2>
+        <p id="dataSummary">0 lead(s) e 0 venda(s) salvos neste navegador.</p><p class="hint" style="margin:0 0 10px">Apagar pede confirmação dupla (digitar APAGAR) e não apaga as vendas.</p>
+        <button class="danger" onclick="clearAllLeads()">Apagar todos os leads</button>
+      </div>
+    </div>
+    <div class="card settings-info">
+      <h2>Sobre o armazenamento</h2>
+      <p>Tudo fica só neste navegador, sem nuvem — se limpar os dados do navegador ou trocar de aparelho, os registros somem. Faça backup JSON regularmente.</p>
+        <p class="hint" id="lastBackupStorage" style="margin:0 0 10px"></p><details class="more"><summary>Entender o armazenamento</summary><p>Se você limpar os dados do navegador ou trocar de computador, pode perder os registros — por isso o backup importa. Importar CSV só adiciona empresas novas; pra restaurar tudo, use o backup JSON.</p></details>
+    </div>
+  </section>
+</main>
+</div>
+<div class="modal" id="saleModal">
+ <div class="dialog">
+  <div class="dialoghead"><h2 id="saleModalTitle">Adicionar saldo</h2><button onclick="closeSale()" aria-label="Fechar"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <form id="saleForm">
+   <input type="hidden" id="saleLeadId"><input type="hidden" id="saleEditId">
+   <div class="formgrid">
+    <div class="field"><label>Valor da venda (R$) *</label><input id="saleValue" inputmode="decimal" required placeholder="Ex.: 1497 ou 1.497,00"></div>
+    <div class="field"><label>Data</label><input id="saleDate" type="date"></div>
+    <div class="field wide"><label>Empresa / descrição</label><input id="saleDesc" placeholder="Ex.: Site da empresa X"></div>
+   </div>
+   <div class="actions" style="justify-content:flex-end;margin-top:16px"><button type="button" onclick="closeSale()">Cancelar</button><button class="primary" type="submit" id="saleSubmitBtn">Registrar venda</button></div>
+  </form>
+ </div>
+</div>
+<div class="modal" id="leadModal">
+ <div class="dialog">
+  <div class="dialoghead"><h2 id="modalTitle">Novo lead</h2><button onclick="closeLead()" aria-label="Fechar"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <form id="leadForm">
+   <input type="hidden" id="leadId">
+    <div class="formgrid">
+     <div class="field"><label>Nome da empresa *</label><input id="fCompany" required placeholder="Ex.: Empresa Exemplo"></div>
+     <div class="field"><label>WhatsApp *</label><input id="fPhone" required placeholder="DDD + número"></div>
+     <div class="field"><label>Nome do contato</label><input id="fContact" placeholder="Pessoa responsável"></div>
+     <div class="field"><label>Cidade / origem</label><input id="fOrigin" placeholder="Ex.: Ceilândia"><span class="hint" style="margin-top:0">Alimenta a variável {{cidade}} das mensagens.</span></div>
+     <details class="more-fields" id="leadMore">
+      <summary>Mais detalhes</summary>
+      <div class="formgrid" style="margin-top:12px">
+       <div class="field"><label>Status</label><select id="fStatus"><option>Novo</option><option>Contatado</option><option>Proposta</option><option>Fechado</option><option>Perdido</option></select></div>
+       <div class="field"><label>Próximo contato</label><input id="fNextDate" type="date"></div>
+       <div class="field wide"><label>Tipo de abordagem</label><select id="fTemplate"></select></div>
+       <div class="field wide"><label>Observações</label><textarea id="fNotes" rows="3" placeholder="Interesses, necessidades, detalhes da conversa..."></textarea></div>
+      </div>
+     </details>
+    </div>
+   <div class="actions" style="justify-content:flex-end;margin-top:16px"><button type="button" onclick="closeLead()">Cancelar</button><button class="primary" type="submit">Salvar lead</button></div>
+  </form>
+ </div>
+</div>
+<input id="importCsvFile" type="file" accept=".csv,.txt,text/csv,text/plain" hidden onchange="importCSV(event)">
+<div class="toast" id="toast" role="status"></div>
+<script>
+const KEY='apex_crm_leads_v1';
+let leads=[];
+const TEMPLATES_KEY='apex_crm_templates_v1';
+const defaultTemplates=[
+ {name:'1. Primeiro contato',body:'Olá! Tudo bem? Aqui é {{seu_nome}}.\n\nConheci a {{empresa}} e gostaria de apresentar uma ideia para fortalecer a presença digital de vocês. Trabalho com criação de sites profissionais, modernos e adaptados para celulares.\n\nPosso compartilhar uma demonstração, sem compromisso?'},
+ {name:'2. Presença no Google',body:'Olá! Tudo bem? Aqui é {{seu_nome}}.\n\nHoje, muitos clientes procuram empresas pelo Google antes de contratar um serviço. Um site profissional pode ajudar a {{empresa}} a ganhar mais visibilidade nas pesquisas e facilitar o contato com potenciais clientes.\n\nGostaria de conhecer uma proposta?'},
+ {name:'3. Profissionalismo e credibilidade',body:'Olá! Tudo bem?\n\nA {{empresa}} poderia aproveitar um site profissional para apresentar seus serviços, destacar seus diferenciais e transmitir mais credibilidade aos clientes.\n\nTrabalho com desenvolvimento de sites e gostaria de mostrar uma ideia para vocês. Posso enviar?'},
+ {name:'4. Demonstração personalizada',body:'Olá! Tudo bem?\n\nPreparei uma DEMONSTRAÇÃO de um possível site para a {{empresa}}, com visual moderno, apresentação dos serviços e acesso direto ao WhatsApp.\n\nAcredito que vale a pena conhecer a proposta. Posso compartilhar o link?'},
+ {name:'5. Acompanhamento',body:'Olá! Tudo bem?\n\nJá pensou em facilitar o caminho entre pessoas interessadas e os serviços da {{empresa}}?\n\nUm site profissional pode reunir informações, apresentar os serviços e oferecer um contato rápido pelo WhatsApp, tudo em um só lugar.\n\nTrabalho com desenvolvimento de sites e gostaria de apresentar essa possibilidade. Posso enviar uma demonstração?'}
+];
+// Textos padrão de versões anteriores — só para migrar modelos salvos sem apagar edições.
+const LEGACY_DEFAULT_BODIES=['Olá! Tudo bem? Sou o Pedro, trabalho com criação de sites profissionais para empresas.\n\nConheci a {{empresa}} e queria apresentar uma ideia: um site próprio ajuda o cliente a encontrar vocês, conhecer os serviços e chamar no WhatsApp com mais facilidade.\n\nPosso te mostrar como ficaria, sem compromisso?','Olá! Tudo bem? Aqui é o Pedro.\n\nMuita gente pesquisa no Google antes de escolher uma empresa. Um site profissional ajuda a {{empresa}} a ampliar sua presença nessas buscas e a apresentar serviços, horários e contato num lugar só.\n\nQuer que eu te mostre uma ideia de como isso funcionaria pra vocês?','Olá! Tudo bem? Sou o Pedro, faço sites para empresas.\n\nUm site moderno passa mais credibilidade pra quem pesquisa a {{empresa}}: serviços bem apresentados, informações claras e contato direto pelo WhatsApp.\n\nPosso enviar uma demonstração pra você avaliar, sem compromisso?','Olá! Tudo bem? Aqui é o Pedro.\n\nPreparei uma demonstração de site pensada para a {{empresa}}, com os serviços em destaque e botão direto pro WhatsApp.\n\nPosso enviar o link pra você conhecer? É sem compromisso.','Olá! Tudo bem? Passando pra retomar nosso contato sobre o site da {{empresa}}.\n\nVocê conseguiu avaliar a proposta? Se quiser, envio a demonstração pra você ver com calma, sem compromisso.\n\nObrigado pela atenção! — Pedro'];
+const LEGACY_PREVIOUS_BODIES=[
+ 'Olá! Tudo bem? Sou o Pedro.\n\nConheci a {{empresa}} e gostaria de apresentar uma ideia para fortalecer a presença digital de vocês. Trabalho com criação de sites profissionais, modernos e adaptados para celulares.\n\nPosso compartilhar uma demonstração, sem compromisso?',
+ 'Olá! Tudo bem?\n\nHoje, muitos clientes procuram empresas pelo Google antes de contratar um serviço. Um site profissional pode ajudar a {{empresa}} a ganhar mais visibilidade nas pesquisas e facilitar o contato com potenciais clientes.\n\nGostaria de conhecer uma proposta?',
+ 'Olá! Tudo bem?\n\nA {{empresa}} poderia aproveitar um site profissional para apresentar seus serviços, destacar seus diferenciais e transmitir mais credibilidade aos clientes.\n\nTrabalho com desenvolvimento de sites e gostaria de mostrar uma ideia para vocês. Posso enviar?',
+ 'Olá! Tudo bem?\n\nPreparei uma DEMONSTRAÇÃO de um possível site para a {{empresa}}, com visual moderno, apresentação dos serviços e acesso direto ao WhatsApp.\n\nAcredito que vale a pena conhecer a proposta. Posso compartilhar o link?',
+ 'Olá! Tudo bem?\n\nJá pensou em facilitar o caminho entre pessoas interessadas e os serviços da {{empresa}}?\n\nUm site profissional pode reunir informações, apresentar os serviços e oferecer um contato rápido pelo WhatsApp, tudo em um só lugar.\n\nTrabalho com desenvolvimento de sites e gostaria de apresentar essa possibilidade. Posso enviar uma demonstração?'
+];
+function cleanTemplateBody(b){return String(b||'').replace(/\\n/g,'\n').trim()}
+function migrateTemplateBody(body,i){const b=cleanTemplateBody(body);const oldBodies=[LEGACY_DEFAULT_BODIES[i],LEGACY_PREVIOUS_BODIES[i]].map(x=>cleanTemplateBody(x));return (!b||oldBodies.includes(b))?defaultTemplates[i].body:b}
+function loadTemplates(){try{const raw=JSON.parse(localStorage.getItem(TEMPLATES_KEY)||'null');if(Array.isArray(raw)&&raw.length>=defaultTemplates.length){return defaultTemplates.map((d,i)=>{const t=raw[i]||{};return{name:String(t.name||d.name),body:migrateTemplateBody(t.body,i)}})}}catch(e){}return defaultTemplates.map(t=>({...t}))}
+let templates=loadTemplates();
+function persistTemplates(){localStorage.setItem(TEMPLATES_KEY,JSON.stringify(templates))}
+try{if(localStorage.getItem(TEMPLATES_KEY))persistTemplates()}catch(e){}
+function personalize(text,lead){
+ const d=(lead&&typeof lead==='object')?lead:{company:lead};
+ const company=String(d.company||''),contact=String(d.contact||''),city=String(d.city||d.origin||'');
+ let myName='';try{myName=String(profile.name||'').trim()}catch(e){}
+ if(/^seu nome$/i.test(myName))myName='';
+ let out=cleanTemplateBody(text);
+ if(myName){
+  out=out.replaceAll('{{seu_nome}}',myName).replaceAll('[SEU NOME]',myName);
+ }else{
+  out=out
+   .replace(/(^|\n)[ \t]*(?:Aqui é|Sou(?: o| a)?|Meu nome é)[ \t]+(?:\{\{seu_nome\}\}|\[SEU NOME\])[.!]?[ \t]*/gi,'$1')
+   .replace(/[ \t]+(?:Aqui é|Sou(?: o| a)?|Meu nome é)[ \t]+(?:\{\{seu_nome\}\}|\[SEU NOME\])[.!]?/gi,'')
+   .replace(/[ \t]*[—–-][ \t]*(?:\{\{seu_nome\}\}|\[SEU NOME\])/g,'')
+   .replaceAll('{{seu_nome}}','').replaceAll('[SEU NOME]','');
+ }
+ return out.replaceAll('{{empresa}}',company).replaceAll('[EMPRESA]',company).replaceAll('{{contato}}',contact).replaceAll('{{cidade}}',city)
+  .replace(/[ \t]+([,.!?;:])/g,'$1').replace(/[ \t]{2,}/g,' ').replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+function buildMessage(l,idx){const t=templates[idx]||templates[0];return personalize(t.body,l)}
+function normalizeLead(l){return {id:String(l.id||crypto.randomUUID()),company:String(l.company||''),contact:String(l.contact||''),phone:String(l.phone||''),origin:String(l.origin||''),status:['Novo','Contatado','Proposta','Fechado','Perdido'].includes(l.status)?l.status:'Novo',nextDate:String(l.nextDate||''),notes:String(l.notes||''),templateIdx:Math.max(0,Math.min(templates.length-1,parseInt(l.templateIdx,10)||0)),lastContact:l.lastContact||'',history:Array.isArray(l.history)?l.history:[],blocked:!!l.blocked,created:l.created||new Date().toISOString(),updated:l.updated||l.created||new Date().toISOString()}}
+function phoneKey(p){let d=phoneDigits(p);if(d.length>=12&&d.length<=13&&d.startsWith('55'))d=d.slice(2);if(d.length===12&&d.startsWith('0'))d=d.slice(1);return d}
+function isValidPhone(p){const d=phoneKey(p);return (d.length===10||d.length===11)&&/^[1-9][0-9]/.test(d)}
+function markDuplicates(){const seen=new Set();[...leads].sort((a,b)=>String(a.created||'').localeCompare(String(b.created||''))).forEach(l=>{const k=phoneKey(l.phone);if(k&&seen.has(k)){l.blocked=true}else{if(k)seen.add(k);l.blocked=false}});return leads}
+function load(){try{leads=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(leads))leads=[]}catch(e){leads=[]}leads=markDuplicates(leads.filter(l=>l&&l.company).map(normalizeLead))}
+function save(){markDuplicates();localStorage.setItem(KEY,JSON.stringify(leads));renderAll()}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._h);toast._h=setTimeout(()=>t.classList.remove('show'),3200)}
+function logHistory(l,type,detail){l.history=l.history||[];l.history.push({type,detail:detail||'',at:new Date().toISOString()})}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function phoneDigits(p){return String(p||'').replace(/\D/g,'')}
+function dateLabel(d){if(!d)return 'Sem data';const [y,m,day]=d.split('-');return `${day}/${m}/${y}`}
+function badge(s){return `<span class="pill ${({'Novo':'new','Contatado':'contato','Proposta':'proposta','Fechado':'fechado','Perdido':'perdido'})[s]||''}">${esc(s)}</span>`}
+function blockedBadge(l){return l&&l.blocked?' <span class="pill bloqueado" title="Telefone repetido: bloqueado para não enviar mensagem duplicada">Bloqueado</span>':''}
+function updateDataSummary(){const el=document.getElementById('dataSummary');if(!el)return;let bytes=0;try{bytes=new Blob([JSON.stringify({leads,sales})]).size}catch(e){}el.textContent=`${leads.length} lead(s) e ${sales.length} venda(s) salvos neste navegador · aproximadamente ${(bytes/1024).toFixed(1)} KB de dados.`}
+function snapReveal(section){
+ if(!section||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const items=section.querySelectorAll(':scope > .top,:scope > .stats:not(.stats-extra) > .stat,:scope > .stats-extra,:scope > .layout > .card,:scope > .card,:scope > .settings-grid > .card');
+ items.forEach((el,i)=>{el.classList.remove('snap-item');el.style.setProperty('--snap-delay',Math.min(i*50,150)+'ms')});
+ void section.offsetWidth;
+ items.forEach(el=>el.classList.add('snap-item'));
+}
+function initSplash(){
+ const splash=document.getElementById('pfSplash');
+ const reveal=()=>snapReveal(document.querySelector('.section.active'));
+ if(!splash){reveal();return}
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){splash.remove();reveal();return}
+ let finished=false,counterTimer=null,counterStart=null;
+ const countEl=document.getElementById('pfSaleCount');
+ const counterDelay=setTimeout(()=>{counterStart=performance.now();const tick=now=>{if(finished||!countEl)return;const t=Math.min((now-counterStart)/950,1);const v=Math.round(2497*(1-Math.pow(1-t,3)));countEl.textContent='+ R$ '+v.toLocaleString('pt-BR');if(t<1)counterTimer=requestAnimationFrame(tick)};counterTimer=requestAnimationFrame(tick)},3350);
+ const onKey=e=>{if(e.key==='Enter'||e.key==='Escape'||e.key===' ')finish()};
+ const finish=()=>{
+  if(finished)return;finished=true;
+  clearTimeout(timer);clearTimeout(counterDelay);if(counterTimer)cancelAnimationFrame(counterTimer);
+  document.removeEventListener('keydown',onKey);
+  splash.classList.add('done');
+  reveal();
+  setTimeout(()=>splash.remove(),320);
+ };
+ const timer=setTimeout(finish,4800);
+ splash.addEventListener('pointerdown',finish,{once:true});
+ document.addEventListener('keydown',onKey);
+}
+function setView(v){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===v));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===v));if(v==='config'){updateDataSummary();renderBackupStatus()}snapReveal(document.getElementById(v))}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
+function openLead(id){const l=leads.find(x=>x.id===id);const $=i=>document.getElementById(i);$('leadForm').reset();$('leadId').value=l?.id||'';$('modalTitle').textContent=l?'Editar lead':'Novo lead';$('fTemplate').innerHTML=templates.map((t,i)=>`<option value="${i}">${esc(t.name)}</option>`).join('');if(l){$('fCompany').value=l.company;$('fContact').value=l.contact||'';$('fPhone').value=l.phone;$('fOrigin').value=l.origin||'';$('fStatus').value=l.status;$('fNextDate').value=l.nextDate||'';$('fNotes').value=l.notes||'';$('fTemplate').value=String(l.templateIdx||0)}document.getElementById('leadMore').open=!!l;document.getElementById('leadModal').classList.add('show')}
+function closeLead(){document.getElementById('leadModal').classList.remove('show')}
+document.getElementById('leadForm').addEventListener('submit',e=>{e.preventDefault();const $=i=>document.getElementById(i);const id=$('leadId').value||crypto.randomUUID();const old=leads.find(x=>x.id===id);const item=normalizeLead({id,company:$('fCompany').value.trim(),contact:$('fContact').value.trim(),phone:$('fPhone').value.trim(),origin:$('fOrigin').value.trim(),status:$('fStatus').value,nextDate:$('fNextDate').value,notes:$('fNotes').value.trim(),templateIdx:parseInt($('fTemplate').value,10)||0,lastContact:old?.lastContact||'',history:old?.history||[],created:old?.created||new Date().toISOString(),updated:new Date().toISOString()});if(!item.company||!item.phone){toast('Preencha empresa e WhatsApp para salvar.');return}if(old)leads=leads.map(x=>x.id===id?item:x);else{logHistory(item,'criado','Lead cadastrado');leads.unshift(item)}closeLead();save();toast(old?'Lead atualizado.':'Lead salvo.')});
+function whatsapp(l,idx,customMsg){if(l&&l.blocked){toast('Contato bloqueado: telefone repetido. Não dá pra mandar mensagem duplicada.');return}const msg=customMsg!==undefined?personalize(customMsg,l):buildMessage(l,idx===undefined?(l.templateIdx||0):idx);const n=phoneDigits(l.phone);if(n.length<10||n.length>13){alert('Confira o WhatsApp cadastrado. Informe DDD e número.');return}const br=n.startsWith('55')?n:'55'+n;window.open('https://wa.me/'+br+'?text='+encodeURIComponent(msg),'_blank','noopener')}
+function whatsappLink(l,idx,customMsg){const n=phoneDigits(l.phone);const br=n.startsWith('55')?n:'55'+n;const msg=customMsg!==undefined?personalize(customMsg,l):buildMessage(l,idx===undefined?(l.templateIdx||0):idx);return 'https://wa.me/'+br+'?text='+encodeURIComponent(msg)}
+function changeStatus(id,s){leads=leads.map(l=>{if(l.id!==id)return l;const n={...l,status:s,updated:new Date().toISOString()};logHistory(n,'status','Status alterado para '+s);return n});save();toast('Status atualizado para '+s+'.')}
+function removeLead(id){const l=leads.find(x=>x.id===id);if(!l||!confirm(`Excluir ${l.company}? Essa ação não pode ser desfeita.`))return;leads=leads.filter(x=>x.id!==id);save()}
+function renderLeads(){const q=(document.getElementById('search')?.value||'').toLowerCase(),f=document.getElementById('filter')?.value||'';const arr=leads.filter(l=>(!f||l.status===f)&&[l.company,l.contact,l.phone,l.origin].join(' ').toLowerCase().includes(q));const el=document.getElementById('leadTable');if(!arr.length){el.innerHTML='<div class="empty"><p>Nenhum lead encontrado.</p><button class="primary" onclick="openLead()">Novo lead</button></div>';return}el.innerHTML=`<table class="lead-table"><thead><tr><th>Empresa</th><th>Contato</th><th>Status</th><th>Próximo contato</th><th>Ações</th></tr></thead><tbody>${arr.map(l=>`<tr class="${l.blocked?'lead-blocked':''}"><td data-label="Empresa"><strong>${esc(l.company)}${blockedBadge(l)}</strong><span class="muted">${esc(l.origin||'Sem cidade/origem')}</span></td><td data-label="Contato">${esc(l.contact||'—')}<div class="muted">${esc(l.phone)}</div></td><td data-label="Status">${badge(l.status)}</td><td data-label="Próximo contato">${dateLabel(l.nextDate)}</td><td data-label="Ações"><div class="actions"><button class="small primary" ${l.blocked?'disabled title="Bloqueado: telefone repetido"':''} onclick="whatsappById('${l.id}')">WhatsApp</button><button class="small" onclick="openLead('${l.id}')">Editar</button>${l.status!=='Fechado'&&!l.blocked?`<button class="small" onclick="completeSale('${l.id}')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.4 12.4 2.5 2.5 4.9-5.4"/></svg> Venda concluída</button>`:''}<button class="small danger" onclick="removeLead('${l.id}')">Excluir</button></div></td></tr>`).join('')}</tbody></table>`}
+function whatsappById(id){const l=leads.find(x=>x.id===id);if(l)whatsapp(l)}
+function queueRank(l){const today=todayStr();if(l.nextDate&&l.nextDate<today)return 0;if(l.nextDate===today)return 1;if(!l.nextDate&&l.status==='Novo')return 2;if(l.nextDate&&l.nextDate>today)return 3;return 4}
+function sortedQueue(){return [...leads].filter(l=>!l.blocked&&!['Fechado','Perdido'].includes(l.status)).sort((a,b)=>queueRank(a)-queueRank(b)||String(a.nextDate||'9999').localeCompare(String(b.nextDate||'9999'))||String(a.created||'').localeCompare(String(b.created||''))||String(a.company||'').localeCompare(String(b.company||'')))}
+function pendingQueue(){return sortedQueue().filter(isPending)}
+function todayStr(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function isPending(l){return !l.blocked&&!['Fechado','Perdido'].includes(l.status)&&(l.status==='Novo'||(l.nextDate&&l.nextDate<=todayStr()))}
+function queueStats(){const today=todayStr();const sentEvents=leads.flatMap(l=>(l.history||[]).filter(h=>h.type==='enviado'&&String(h.at).slice(0,10)===today).map(h=>l.id));return{prospectedToday:new Set(sentEvents).size,sentToday:sentEvents.length,pending:leads.filter(isPending).length,replies:leads.filter(l=>['Proposta','Fechado'].includes(l.status)).length,overdue:leads.filter(l=>!l.blocked&&l.nextDate&&l.nextDate<today&&!['Fechado','Perdido'].includes(l.status)).length}}
+function renderQueueStats(){const st=queueStats();const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v};set('qProspectedToday',st.prospectedToday);set('qPending',st.pending);set('qSentToday',st.sentToday);set('qReplies',st.replies);set('qOverdue',st.overdue)}
+function renderQueue(){renderQueueStats();const f=document.getElementById('queueFilter')?.value||'',sf=document.getElementById('queueStatusFilter')?.value||'',q=(document.getElementById('queueSearch')?.value||'').toLowerCase(),today=todayStr();let arr=sortedQueue();arr=arr.filter(l=>(!sf||l.status===sf)&&l.company.toLowerCase().includes(q));arr=arr.filter(l=>{if(f==='none')return !l.nextDate;if(f==='today')return l.nextDate===today;if(f==='overdue')return l.nextDate&&l.nextDate<today;if(f==='future')return l.nextDate&&l.nextDate>today;return true});const el=document.getElementById('queueList');if(!arr.length){el.innerHTML='<div class="empty"><p>Fila vazia para esse filtro.</p><button class="primary" onclick="document.getElementById(\'importCsvFile\').click()">Importar CSV</button></div>';return}el.innerHTML=arr.map(l=>`<div class="queue-card"><div><div class="qtop" style="display:flex;justify-content:space-between;gap:8px"><h3>${esc(l.company)}</h3>${badge(l.status)}</div><div class="queue-meta"><span>Responsável: <b>${esc(l.contact||'Não informado')}</b></span><span>Telefone: <b>${esc(l.phone)}</b></span><span>Cidade / origem: <b>${esc(l.origin||'Não informada')}</b></span><span class="${l.nextDate&&l.nextDate<today?'overdue':''}">Próximo contato: <b>${dateLabel(l.nextDate)}</b></span></div><label class="muted" style="display:block;margin-top:10px">Abordagem</label><select onchange="setLeadTemplate('${l.id}',this.value)" aria-label="Abordagem para ${esc(l.company)}">${templates.map((t,i)=>`<option value="${i}"${i===(l.templateIdx||0)?' selected':''}>${esc(t.name)}</option>`).join('')}</select></div><div class="actions" style="align-content:start"><button class="small primary" onclick="whatsappById('${l.id}')">Abrir WhatsApp</button><button class="small" onclick="openLead('${l.id}')">Editar / agendar</button><button class="small" onclick="changeStatus('${l.id}','Contatado')">Marcar contatado</button><button class="small" onclick="completeSale('${l.id}')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.4 12.4 2.5 2.5 4.9-5.4"/></svg> Venda concluída</button></div></div>`).join('')}
+let queueRun=null;
+function startQueue(){const ids=pendingQueue().map(l=>l.id);if(!ids.length){toast('Nenhum lead pendente na fila.');return}queueRun={ids,pos:0,total:ids.length,sent:0,skipped:0};renderRunner();document.getElementById('queueRunner').scrollIntoView({behavior:'smooth',block:'start'})}
+function currentRunLead(){if(!queueRun)return null;while(queueRun.pos<queueRun.ids.length){const l=leads.find(x=>x.id===queueRun.ids[queueRun.pos]);if(l&&!l.blocked)return l;queueRun.pos++}return null}
+function renderRunner(){const box=document.getElementById('queueRunner');const l=currentRunLead();if(!queueRun){box.classList.remove('show');box.innerHTML='';return}if(!l){box.innerHTML=`<div class="runner-head"><span class="runner-pos">Fila concluída</span></div><h2>Rodada finalizada</h2><p class="sub">${queueRun.sent} mensagem(ns) marcada(s) como enviada(s) e ${queueRun.skipped} contato(s) pulado(s) — os pulados continuam pendentes.</p><div class="runner-actions"><button class="primary" onclick="endQueue()">Fechar</button></div>`;box.classList.add('show');return}const idx=l.templateIdx||0;if(queueRun.draftLeadId!==l.id){queueRun.draft=buildMessage(l,idx);queueRun.draftLeadId=l.id}box.innerHTML=`<div class="runner-head"><span class="runner-pos">Contato ${queueRun.pos+1} de ${queueRun.total}</span>${badge(l.status)}</div><h2>${esc(l.company)}</h2><div class="queue-meta"><span>Responsável: <b>${esc(l.contact||'Não informado')}</b></span><span>Telefone: <b>${esc(l.phone)}</b></span><span>Cidade / origem: <b>${esc(l.origin||'Não informada')}</b></span><span>Próximo contato: <b>${dateLabel(l.nextDate)}</b></span></div><div class="progress-track"><div class="progress-fill" style="width:${Math.round(queueRun.pos/queueRun.total*100)}%"></div></div><label class="muted">Tipo de abordagem</label><select id="runnerTemplate" onchange="setRunTemplate(this.value)">${templates.map((t,i)=>`<option value="${i}"${i===idx?' selected':''}>${esc(t.name)}</option>`).join('')}</select><label class="muted" style="display:block;margin-top:12px">Mensagem para ${esc(l.company)} — pode editar antes de enviar</label><textarea id="runnerMessage" class="msg-edit" oninput="queueRun.draft=this.value">${esc(queueRun.draft)}</textarea><div class="actions"><button class="small" onclick="resetRunMessage()">Restaurar mensagem do modelo</button></div><label class="muted" style="display:block;margin-top:12px">Observação rápida</label><textarea id="runnerNote" class="note-edit" rows="2" placeholder="Ex.: pediu retorno amanhã, achou caro, falar com o sócio..." oninput="saveRunNote(this.value)">${esc(l.notes||'')}</textarea><p class="hint" style="margin-top:6px">Salva automaticamente neste lead, sem sair da fila.</p><p class="hint">Abrir o WhatsApp não registra envio. Revise a mensagem, envie manualmente e depois confirme aqui para avançar.</p><div class="runner-actions"><button class="primary" onclick="openRunWhatsApp()">Abrir WhatsApp</button><button onclick="markRunSent()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg> Marcar como enviado</button><button onclick="skipRun()">Pular contato</button><button onclick="completeSale('${l.id}')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.4 12.4 2.5 2.5 4.9-5.4"/></svg> Venda concluída</button><button class="danger" onclick="endQueue()">Encerrar fila</button></div>`;box.classList.add('show')}
+function setLeadTemplate(id,v){leads=leads.map(x=>x.id===id?{...x,templateIdx:parseInt(v,10)||0}:x);localStorage.setItem(KEY,JSON.stringify(leads));renderQueue();toast('Abordagem atualizada.')}
+function setRunTemplate(v){const l=currentRunLead();if(!l)return;leads=leads.map(x=>x.id===l.id?{...x,templateIdx:parseInt(v,10)||0}:x);localStorage.setItem(KEY,JSON.stringify(leads));queueRun.draft=buildMessage(leads.find(x=>x.id===l.id),parseInt(v,10)||0);queueRun.draftLeadId=l.id;renderRunner();renderQueue()}
+function saveRunNote(value){const l=currentRunLead();if(!l)return;leads=leads.map(x=>x.id===l.id?{...x,notes:String(value||''),updated:new Date().toISOString()}:x);try{localStorage.setItem(KEY,JSON.stringify(leads))}catch(e){}}
+function captureRunNote(){const ta=document.getElementById('runnerNote');if(ta)saveRunNote(ta.value)}
+function resetRunMessage(){const l=currentRunLead();if(!l||!queueRun)return;queueRun.draft=buildMessage(l,l.templateIdx||0);queueRun.draftLeadId=l.id;renderRunner()}
+function openRunWhatsApp(){const l=currentRunLead();if(!l)return;const ta=document.getElementById('runnerMessage');const msg=ta?ta.value:(queueRun.draft||buildMessage(l,l.templateIdx||0));if(!msg.trim()){toast('A mensagem está vazia. Escreva algo ou restaure o modelo.');return}whatsapp(l,l.templateIdx||0,msg)}
+function markRunSent(){captureRunNote();const l=currentRunLead();if(!l||!queueRun)return;leads=leads.map(x=>{if(x.id!==l.id)return x;const n={...x,status:x.status==='Novo'?'Contatado':x.status,lastContact:new Date().toISOString(),nextDate:(()=>{const d=new Date();d.setDate(d.getDate()+1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})(),updated:new Date().toISOString()};logHistory(n,'enviado','Mensagem enviada: '+templates[n.templateIdx||0].name);return n});queueRun.sent++;queueRun.pos++;queueRun.draft=null;queueRun.draftLeadId=null;save();renderRunner();toast('Envio registrado. Próximo contato.')}
+function skipRun(){captureRunNote();if(!queueRun)return;queueRun.skipped++;queueRun.pos++;queueRun.draft=null;queueRun.draftLeadId=null;renderRunner();toast('Contato pulado — continua pendente.')}
+function endQueue(){captureRunNote();queueRun=null;renderRunner();renderQueue();toast('Fila encerrada. Status preservados.')}
+function renderTemplates(){document.getElementById('templates').innerHTML=templates.map((t,i)=>`<div class="template"><div class="tpl-head"><h3>${esc(t.name)}</h3>${t.body!==defaultTemplates[i].body?'<span class="pill proposta">Editado por você</span>':'<span class="pill">Padrão</span>'}</div><label class="muted">Texto do modelo — {{empresa}}, {{contato}} e {{cidade}} são do lead; {{seu_nome}} é o nome do seu Perfil</label><textarea id="tplBody-${i}" oninput="previewTemplate(${i})">${esc(t.body)}</textarea><div class="muted" style="margin-top:8px">Pré-visualização (exemplo):</div><div class="tpl-preview" id="tplPreview-${i}">${esc(personalize(t.body,{company:'Empresa Exemplo',contact:'Maria',origin:'Sua cidade'}))}</div><div class="actions"><button class="small" onclick="copyTemplate(${i})">Copiar modelo</button><button class="small" onclick="resetTemplate(${i})">Restaurar padrão</button><button class="small primary" onclick="saveTemplate(${i})">Salvar modelo</button></div></div>`).join('')}
+function previewTemplate(i){const ta=document.getElementById('tplBody-'+i),pv=document.getElementById('tplPreview-'+i);if(ta&&pv)pv.textContent=personalize(ta.value,{company:'Empresa Exemplo',contact:'Maria',origin:'Sua cidade'})}
+function saveTemplate(i){const ta=document.getElementById('tplBody-'+i);if(!ta)return;const body=cleanTemplateBody(ta.value);if(!body){toast('O modelo não pode ficar vazio.');return}templates[i]={...templates[i],body};persistTemplates();renderTemplates();renderQueue();if(queueRun){queueRun.draft=null;queueRun.draftLeadId=null;renderRunner()}toast(body.includes('{{empresa}}')?'Modelo salvo. Ele já vale pra fila.':'Modelo salvo — atenção: sem {{empresa}}, o nome da empresa não entra automaticamente. Você também pode usar {{contato}}, {{cidade}} e {{seu_nome}}.')}
+function resetTemplate(i){templates[i]={...defaultTemplates[i]};persistTemplates();renderTemplates();renderQueue();toast('Modelo restaurado para o padrão.')}
+function resetAllTemplates(){if(!confirm('Restaurar os 5 modelos para os textos padrão? Suas edições serão apagadas.'))return;templates=defaultTemplates.map(t=>({...t}));persistTemplates();renderTemplates();renderQueue();toast('Modelos padrão restaurados.')}
+function copyTemplate(i){const ta=document.getElementById('tplBody-'+i);const msg=ta?cleanTemplateBody(ta.value):templates[i].body;if(navigator.clipboard?.writeText)navigator.clipboard.writeText(msg).then(()=>toast('Modelo copiado.')).catch(()=>alert(msg));else alert(msg)}
+function renderDashboard(){document.getElementById('sTotal').textContent=leads.length;document.getElementById('sQueue').textContent=pendingQueue().length;document.getElementById('sProposal').textContent=leads.filter(l=>l.status==='Proposta').length;document.getElementById('sWon').textContent=leads.filter(l=>l.status==='Fechado').length;const recent=leads.slice(0,5);document.getElementById('recent').innerHTML=recent.length?`<div class="queue">${recent.map(l=>`<div class="queueitem"><div class="qtop"><strong>${esc(l.company)}${blockedBadge(l)}</strong>${badge(l.status)}</div><p>${esc(l.phone)} · atualizado ${new Date(l.updated||l.created).toLocaleDateString('pt-BR')}</p><button class="small" onclick="openLead('${l.id}')">Abrir cadastro</button></div>`).join('')}</div>`:'<div class="empty"><p>Nenhum lead cadastrado ainda.</p><button class="primary" onclick="openLead()">Novo lead</button></div>';const next=pendingQueue().slice(0,4);document.getElementById('nextQueue').innerHTML=next.length?next.map(l=>`<div class="queueitem"><strong>${esc(l.company)}</strong><p>${dateLabel(l.nextDate)} · ${esc(l.phone)}</p><button class="small primary" onclick="whatsappById('${l.id}')">Abrir WhatsApp</button></div>`).join(''):'<div class="empty"><p>Sem contatos pendentes.</p><button class="primary" onclick="setView(\'leads\')">Ver leads</button></div>'}
+function renderAll(){renderDashboard();renderLeads();renderQueue();renderTemplates();renderSales();renderProfile();updateDataSummary();renderBackupStatus()}
+
+const SALES_KEY='apex_crm_sales_v1';
+let sales=[];
+function normalizeSale(v){v=v||{};const value=typeof v.value==='number'?v.value:parseMoney(v.value);return{id:String(v.id||crypto.randomUUID()),value:isFinite(value)?Math.round(value*100)/100:0,desc:String(v.desc||v.company||''),leadId:String(v.leadId||''),date:/^\d{4}-\d{2}-\d{2}$/.test(v.date||'')?v.date:todayStr(),created:v.created||new Date().toISOString()}}
+function loadSales(){try{const raw=JSON.parse(localStorage.getItem(SALES_KEY)||'[]');sales=Array.isArray(raw)?raw.map(normalizeSale).filter(x=>x.value>0):[]}catch(e){sales=[]}}
+function persistSales(){localStorage.setItem(SALES_KEY,JSON.stringify(sales))}
+function parseMoney(v){if(typeof v==='number')return v;let t=String(v||'').replace(/[^0-9.,-]/g,'').trim();if(!t)return NaN;if(t.includes(',')){t=t.replace(/\./g,'').replace(',','.')}else if((t.match(/\./g)||[]).length>1||/\.\d{3}$/.test(t)){t=t.replace(/\./g,'')}return parseFloat(t)}
+function fmtBRL(v){return (Number(v)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
+function salesStats(){const today=todayStr(),month=today.slice(0,7);const sum=a=>a.reduce((t,x)=>t+x.value,0);const inMonth=sales.filter(x=>x.date.slice(0,7)===month),inToday=sales.filter(x=>x.date===today);const total=sum(sales);return{total,count:sales.length,ticket:sales.length?total/sales.length:0,month:sum(inMonth),monthCount:inMonth.length,today:sum(inToday),todayCount:inToday.length}}
+function renderSales(){const st=salesStats();const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v};set('vTotal',fmtBRL(st.total));set('vCount',st.count);set('vTicket',fmtBRL(st.ticket));set('vMonth',fmtBRL(st.month));set('vMonthCount',st.monthCount+' venda(s) neste mês');set('vToday',fmtBRL(st.today));set('vTodayCount',st.todayCount+' venda(s) hoje');const el=document.getElementById('salesList');if(!el)return;const arr=[...sales].sort((a,b)=>(b.date+b.created).localeCompare(a.date+a.created));el.innerHTML=arr.length?arr.map(x=>`<div class="sale-row"><div><strong>${esc(x.desc||'Venda registrada')}</strong><span class="muted">${dateLabel(x.date)}${x.leadId?' · pelo lead':''}</span></div><div class="sale-actions"><span class="sale-value">${fmtBRL(x.value)}</span><button class="small" onclick="editSale('${x.id}')">Editar</button><button class="small danger" onclick="removeSale('${x.id}')">Excluir</button></div></div>`).join(''):'<div class="empty"><p>Nenhuma venda registrada ainda.</p><button class="primary" onclick="openSale()">Adicionar saldo</button></div>';renderProfile()}
+function openSale(leadId){const $=i=>document.getElementById(i);$('saleForm').reset();const l=leadId?leads.find(x=>x.id===leadId):null;$('saleLeadId').value=l?l.id:'';$('saleEditId').value='';$('saleSubmitBtn').textContent='Registrar venda';$('saleModalTitle').textContent=l?'Venda concluída — '+l.company:'Adicionar saldo';if(l)$('saleDesc').value=l.company;$('saleDate').value=todayStr();document.getElementById('saleModal').classList.add('show');setTimeout(()=>$('saleValue').focus(),50)}
+function editSale(id){const x=sales.find(v=>v.id===id);if(!x)return;const $=i=>document.getElementById(i);$('saleForm').reset();$('saleEditId').value=x.id;$('saleLeadId').value=x.leadId||'';$('saleValue').value=String(x.value).replace('.',',');$('saleDesc').value=x.desc||'';$('saleDate').value=x.date||todayStr();$('saleModalTitle').textContent='Editar venda';$('saleSubmitBtn').textContent='Salvar alterações';document.getElementById('saleModal').classList.add('show');setTimeout(()=>$('saleValue').focus(),50)}
+function closeSale(){document.getElementById('saleModal').classList.remove('show')}
+function completeSale(leadId){openSale(leadId)}
+function registerSale(data){const sale=normalizeSale(data);if(!(sale.value>0))return null;sales.unshift(sale);persistSales();return sale}
+function removeSale(id){const x=sales.find(v=>v.id===id);if(!x||!confirm('Excluir esta venda de '+fmtBRL(x.value)+'? O total será recalculado.'))return;sales=sales.filter(v=>v.id!==id);persistSales();renderSales();updateDataSummary();toast('Venda excluída. Total atualizado: '+fmtBRL(salesStats().total)+'.')}
+document.getElementById('saleForm').addEventListener('submit',e=>{e.preventDefault();const $=i=>document.getElementById(i);const value=parseMoney($('saleValue').value);if(!(value>0)){toast('Informe um valor de venda válido, maior que zero.');return}const leadId=$('saleLeadId').value;const editId=$('saleEditId').value;
+if(editId){const cur=sales.find(v=>v.id===editId);if(!cur){toast('Essa venda não existe mais.');closeSale();return}const upd=normalizeSale({...cur,value,desc:$('saleDesc').value.trim(),date:$('saleDate').value||cur.date});sales=sales.map(v=>v.id===editId?upd:v);persistSales();closeSale();renderSales();updateDataSummary();toast('Venda atualizada. Novo total: '+fmtBRL(salesStats().total)+'.');return}
+const sale=registerSale({value,desc:$('saleDesc').value.trim(),date:$('saleDate').value||todayStr(),leadId});if(!sale){toast('Não foi possível registrar a venda.');return}closeSale();if(leadId){const wasCurrent=queueRun&&currentRunLead()&&currentRunLead().id===leadId;leads=leads.map(l=>{if(l.id!==leadId)return l;const n={...l,status:'Fechado',updated:new Date().toISOString()};logHistory(n,'venda','Venda concluída: '+fmtBRL(sale.value));return n});if(wasCurrent){queueRun.pos++;queueRun.draft=null;queueRun.draftLeadId=null}save();renderRunner();toast('Venda de '+fmtBRL(sale.value)+' registrada! Lead marcado como Fechado.')}else{renderSales();updateDataSummary();toast('Saldo de '+fmtBRL(sale.value)+' adicionado. Total: '+fmtBRL(salesStats().total)+'.')}});
+
+const PROFILE_KEY='apex_crm_profile_v1';
+const FIXED_BRAND='PRIMEFLOW — CRM de Prospecção';
+const DEFAULT_PROFILE={name:''};
+let profile={...DEFAULT_PROFILE};
+function normalizeProfile(raw){return {name:String(raw&&typeof raw==='object'?raw.name||'':'').trim()}}
+function loadProfile(){try{profile=normalizeProfile(JSON.parse(localStorage.getItem(PROFILE_KEY)||'null'))}catch(e){profile={...DEFAULT_PROFILE}}}
+function persistProfile(){try{profile=normalizeProfile(profile);localStorage.setItem(PROFILE_KEY,JSON.stringify(profile));return true}catch(e){toast('Não foi possível salvar o perfil neste navegador.');return false}}
+function setLogoEl(el){if(!el)return;el.innerHTML='<img alt="Logo PRIMEFLOW">';el.querySelector('img').src=DEFAULT_LOGO}
+function applyProfile(){
+ const bm=document.getElementById('brandMain'),bs=document.getElementById('brandSub');
+ if(bm)bm.textContent='PRIMEFLOW'; if(bs){bs.textContent='CRM de Prospecção';bs.style.display='block'}
+ document.title=FIXED_BRAND+' · CRM';
+ setLogoEl(document.getElementById('brandAvatar'));
+ setLogoEl(document.getElementById('profileAvatar'));
+ const nd=document.getElementById('profileNameDisplay'),bd=document.getElementById('profileBrandDisplay');
+ if(nd)nd.textContent=(profile.name||'').trim()||'Seu nome';
+ if(bd)bd.textContent=FIXED_BRAND;
+}
+function renderProfile(){
+ applyProfile();
+ const nameEl=document.getElementById('profileName');
+ if(nameEl&&document.activeElement!==nameEl)nameEl.value=profile.name||'';
+ const st=salesStats();const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v};
+ set('pLeads',leads.length);set('pSales',st.count);set('pTotal',fmtBRL(st.total));set('pQueue',pendingQueue().length);
+}
+function saveProfileFromForm(){
+ profile=normalizeProfile({name:document.getElementById('profileName').value});
+ if(persistProfile()){renderProfile();renderTemplates();renderQueue();if(queueRun){queueRun.draft=null;queueRun.draftLeadId=null;renderRunner()}toast('Perfil salvo. {{seu_nome}} atualizado nas mensagens.')}
+}
+document.getElementById('profileForm').addEventListener('submit',e=>{e.preventDefault();saveProfileFromForm()});
+
+const LAST_BACKUP_KEY='primeflow_last_backup_at_v1';
+function lastBackupAt(){try{return localStorage.getItem(LAST_BACKUP_KEY)||''}catch(e){return ''}}
+function renderBackupStatus(){
+ const at=lastBackupAt();let when='';
+ if(at){const d=new Date(at);if(!isNaN(d))when=d.toLocaleDateString('pt-BR')+' às '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}
+ const main=when?('Último backup exportado em '+when+'. Seus dados ficam só neste navegador, sem nuvem — exporte um JSON regularmente pra não perder nada se limpar o navegador ou trocar de aparelho.')
+                :'Nenhum backup exportado ainda neste navegador. Seus dados ficam só aqui, sem nuvem — exporte um JSON em Configurações pra não perder nada se limpar o navegador ou trocar de aparelho.';
+ const note=document.getElementById('backupNote');
+ if(note)note.innerHTML='<span>'+esc(main)+'</span><button class="small" onclick="exportJSON()">Exportar backup</button>';
+ const short=when?('Último backup exportado em '+when+'.'):'Nenhum backup exportado ainda neste navegador.';
+ ['lastBackupExport','lastBackupStorage'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=short});
+}
+function exportJSON(){
+ const payload={app:FIXED_BRAND,version:'1.2',schemaVersion:4,exportedAt:new Date().toISOString(),profile,leads,templates,sales};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+ downloadBlob(blob,'primeflow-backup-'+new Date().toISOString().slice(0,10)+'.json');
+ try{localStorage.setItem(LAST_BACKUP_KEY,new Date().toISOString())}catch(e){}
+ renderBackupStatus();toast('Backup exportado. Guarde o arquivo JSON em lugar seguro.');
+}
+function exportCSV(){
+ const headers=['Empresa','Contato','WhatsApp','Origem','Status','Proximo contato','Abordagem','Ultimo contato','Observacoes','Criado em','Atualizado em'];
+ const rows=leads.map(l=>[l.company,l.contact,l.phone,l.origin,l.status,l.nextDate,templates[l.templateIdx||0].name,l.lastContact,l.notes,l.created,l.updated]);
+ const csv=[headers,...rows].map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');
+ const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'});
+ downloadBlob(blob,'primeflow-leads-'+new Date().toISOString().slice(0,10)+'.csv');
+}
+function downloadBlob(blob,name){const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+async function importJSON(event){
+ const file=event.target.files?.[0];if(!file)return;
+ try{
+  const raw=JSON.parse(await file.text());
+  const incoming=Array.isArray(raw)?raw:raw.leads;
+  if(!Array.isArray(incoming))throw new Error('Formato de backup não reconhecido.');
+  const cleaned=incoming.map(l=>{
+   if(!l||typeof l!=='object'||!String(l.company||'').trim()||!String(l.phone||'').trim())throw new Error('O arquivo contém um lead sem empresa ou WhatsApp.');
+   return normalizeLead(l);
+  });
+  const mode=confirm(`Importar backup com ${cleaned.length} lead(s).\n\nOK = SUBSTITUIR os dados atuais (leads${Array.isArray(raw.sales)?', vendas':''}${raw.profile?', perfil':''} e modelos do backup entram no lugar).\nCancelar = MESCLAR com os ${leads.length} lead(s) atuais, sem apagar nada.`);
+  if(mode&&!confirm(`Confirmação final: substituir de verdade?\n\nSeus ${leads.length} lead(s) e ${sales.length} venda(s) atuais serão trocados pelos do arquivo, sem volta. Se ainda não fez, cancele e exporte um backup antes.`)){alert('Importação cancelada. Nada foi alterado.');return}
+  if(mode){leads=cleaned}else{
+   const map=new Map(leads.map(l=>[l.id,l]));
+   cleaned.forEach(l=>map.set(l.id,l));leads=[...map.values()];
+  }
+  if(Array.isArray(raw.templates)&&raw.templates.length>=defaultTemplates.length){templates=defaultTemplates.map((d,i)=>{const t=raw.templates[i]||{};const body=cleanTemplateBody(t.body);return{name:String(t.name||d.name),body:migrateTemplateBody(body,i)}});persistTemplates()}
+  let salesMsg='';
+  if(Array.isArray(raw.sales)){const incSales=raw.sales.map(normalizeSale).filter(x=>x.value>0);if(mode){sales=incSales}else{const sm=new Map(sales.map(x=>[x.id,x]));incSales.forEach(x=>sm.set(x.id,x));sales=[...sm.values()]}persistSales();salesMsg=` e ${incSales.length} venda(s)`}
+  if(raw.profile&&typeof raw.profile==='object'){profile=normalizeProfile(raw.profile);persistProfile()}
+  save();alert(`${cleaned.length} lead(s)${salesMsg} importado(s) com sucesso.`)
+ }catch(err){alert('Não foi possível importar: '+err.message)}
+ finally{event.target.value=''}
+}
+function parseCSVText(text){
+ text=String(text||'').replace(/^\ufeff/,'');
+ const firstLine=text.split(/\r?\n/).find(l=>l.trim())||'';
+ const counts={';':(firstLine.match(/;/g)||[]).length,',':(firstLine.match(/,/g)||[]).length,'\t':(firstLine.match(/\t/g)||[]).length};
+ const delim=Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0];
+ const rows=[];let row=[],field='',inQ=false;
+ for(let i=0;i<text.length;i++){const c=text[i];
+  if(inQ){if(c==='"'){if(text[i+1]==='"'){field+='"';i++}else inQ=false}else field+=c}
+  else if(c==='"'&&field==='')inQ=true;
+  else if(c===delim){row.push(field);field=''}
+  else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(field);field='';if(row.some(v=>v.trim()!==''))rows.push(row);row=[]}
+  else field+=c;
+ }
+ row.push(field);if(row.some(v=>v.trim()!==''))rows.push(row);
+ return rows.map(r=>r.map(v=>v.trim()));
+}
+function normHeader(h){return String(h||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z]/g,'')}
+function importCSVText(text){
+ const rows=parseCSVText(text);
+ if(!rows.length)return{added:0,blocked:0,skipped:0,invalid:0};
+ const aliases={company:['empresa','company','nome','negocio','estabelecimento'],phone:['telefone','whatsapp','celular','fone','phone','numero','contato'],contact:['responsavel','contatopessoa','pessoa'],city:['cidade','city','local','bairro','endereco'],origin:['origem','source'],status:['status','etapa'],notes:['observacoes','observacao','notas','notes'],nextDate:['proximocontato','proxima','data']};
+ let map={company:0,phone:1,city:2},start=0;
+ const head=rows[0].map(normHeader);
+ const found={};
+ for(const key in aliases){const idx=head.findIndex(h=>aliases[key].includes(h));if(idx>=0)found[key]=idx}
+ // "contato" as phone only if no explicit phone header and no responsavel; keep simple: if header present at all, use found
+ if(found.company!==undefined||found.phone!==undefined){map=found;start=1;if(map.company===undefined)map.company=0;if(map.phone===undefined)map.phone=1}
+ const seen=new Set(leads.map(l=>phoneKey(l.phone)).filter(Boolean));
+ let added=0,blocked=0,invalid=0;const novos=[];
+ for(let i=start;i<rows.length;i++){const r=rows[i];
+  const get=k=>map[k]!==undefined?String(r[map[k]]||'').trim():'';
+  const company=get('company'),phone=get('phone');
+  if(!company||!isValidPhone(phone)){invalid++;continue}
+  const key=phoneKey(phone);
+  if(seen.has(key)){blocked++;continue}
+  seen.add(key);
+  const city=get('city'),origin=get('origin')||city;
+  const item=normalizeLead({company,phone,contact:get('contact'),origin,status:get('status')||'Novo',nextDate:get('nextDate'),notes:get('notes')||(city&&get('origin')?'Cidade: '+city:'')});
+  logHistory(item,'criado','Importado via CSV');
+  novos.push(item);added++;
+ }
+ if(novos.length){leads=[...novos,...leads];save()}else{markDuplicates()}
+ return{added,blocked,skipped:blocked,invalid};
+}
+async function importCSV(event){
+ const file=event.target.files?.[0];if(!file)return;
+ try{
+  const res=importCSVText(await file.text());
+  const msg=`Importação CSV concluída: ${res.added} adicionado(s), ${res.blocked} repetido(s) bloqueado(s) (não entraram na lista), ${res.invalid} inválido(s) ignorado(s).`;
+  toast(msg);alert(msg);
+ }catch(err){alert('Não foi possível importar o CSV: '+err.message)}
+ finally{event.target.value=''}
+}
+function clearAllLeads(){if(!leads.length){alert('Não há leads para apagar.');return}if(!confirm(`Apagar TODOS os ${leads.length} lead(s) deste navegador?\n\nIsso não apaga suas vendas, mas os leads somem sem volta. Faça um backup JSON antes, em Configurações > Exportar backup.`))return;const typed=prompt('Confirmação final: digite APAGAR (em maiúsculas) para apagar todos os leads. Qualquer outra coisa cancela.');if(typed!=='APAGAR'){alert('Cancelado. Nenhum lead foi apagado.');return}leads=[];save();updateDataSummary();toast('Todos os leads foram apagados.')}
+function renderStatsExtras(){
+ const total=leads.length,won=leads.filter(l=>l.status==='Fechado').length,proposal=leads.filter(l=>l.status==='Proposta').length,today=todayStr();
+ document.getElementById('sNew').textContent=leads.filter(l=>l.status==='Novo').length;
+ document.getElementById('sConversion').textContent=total?Math.round(won/total*100)+'%':'0%';
+ document.getElementById('sNegotiation').textContent=total?Math.round(proposal/total*100)+'%':'0%';
+ document.getElementById('sOverdue').textContent=leads.filter(l=>l.nextDate&&l.nextDate<today&&!['Fechado','Perdido'].includes(l.status)).length;
+ const stages=['Novo','Contatado','Proposta','Fechado','Perdido'];
+ document.getElementById('statusChart').innerHTML=stages.map(s=>{const n=leads.filter(l=>l.status===s).length,p=total?Math.round(n/total*100):0;return `<div class="chart-row"><span>${s}</span><div class="chart-track"><div class="chart-fill" style="--w:${p}%"></div></div><b>${n}</b></div>`}).join('');
+ updateDataSummary();
+}
+
+const originalRenderAll=renderAll;
+renderAll=function(){originalRenderAll();renderStatsExtras()};
+load();
+loadSales();
+loadProfile();
+renderAll();
+initSplash();
+
+// Microinterações: botão magnético leve, busca expansível e estados de progresso.
+document.addEventListener('pointermove',e=>{
+ const b=e.target.closest('button.primary');if(!b||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const r=b.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
+ if(Math.abs(dx)<r.width*.9&&Math.abs(dy)<r.height*2)b.style.transform=`translate(${dx*.045}px,${dy*.08}px)`;
+});
+document.addEventListener('pointerout',e=>{const b=e.target.closest('button.primary');if(b)b.style.transform=''});
+
+
+</script>
+</body>
+</html>
