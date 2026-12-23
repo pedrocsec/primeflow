@@ -58,6 +58,11 @@ Deno.serve(async (req) => {
     return json({ error: "phone_number_not_owned_by_waba" }, 422);
   }
 
+  let encrypted: { ciphertext: string; iv: string };
+  try { encrypted = await encryptSecret(accessToken); }
+  catch { return json({ error: "server_encryption_not_configured" }, 503); }
+  const { ciphertext, iv } = encrypted;
+
   // Assina o app aos eventos do WABA; sem isso, respostas reais não chegam ao webhook.
   const subscriptionResponse = await fetch(
     `https://graph.facebook.com/${graphVersion}/${wabaId}/subscribed_apps`,
@@ -69,10 +74,6 @@ Deno.serve(async (req) => {
     return json({ error: "meta_webhook_subscription_failed" }, 422);
   }
 
-  let encrypted: { ciphertext: string; iv: string };
-  try { encrypted = await encryptSecret(accessToken); }
-  catch { return json({ error: "server_encryption_not_configured" }, 503); }
-  const { ciphertext, iv } = encrypted;
   // Não permite que um usuário tome posse de um número já conectado por outra conta.
   const { data: existing, error: lookupError } = await admin.from("whatsapp_integrations")
     .select("user_id").eq("phone_number_id", phoneNumberId).maybeSingle();
