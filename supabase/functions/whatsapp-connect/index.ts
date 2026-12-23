@@ -30,27 +30,33 @@ Deno.serve(async (req) => {
   }
 
   // Valida que o token consiga consultar o número informado.
+  const graphVersion = Deno.env.get("META_GRAPH_API_VERSION") || "v26.0";
+  if (!/^v\\d+\\.0$/.test(graphVersion)) return json({ error: "invalid_graph_api_version" }, 503);
   const metaResponse = await fetch(
-    `https://graph.facebook.com/v21.0/${phoneNumberId}?fields=id,display_phone_number,verified_name`,
+    `https://graph.facebook.com/${graphVersion}/${phoneNumberId}?fields=id,display_phone_number,verified_name,whatsapp_business_account`,
     { headers: { Authorization: `Bearer ${accessToken}` } },
   );
   const metaData = await metaResponse.json().catch(() => ({}));
-  if (!metaResponse.ok || String(metaData.id) !== phoneNumberId) {
-    return json({ error: "meta_token_or_phone_number_invalid" }, 422);
+  if (!metaResponse.ok || String(metaData.id) !== phoneNumberId ||
+      String(metaData.whatsapp_business_account?.id || "") !== wabaId) {
+    return json({ error: "meta_token_phone_or_waba_mismatch" }, 422);
   }
 
   const { ciphertext, iv } = await encryptSecret(accessToken);
   // Não permite que um usuário tome posse de um número já conectado por outra conta.
-  const { data: existing } = await admin.from("whatsapp_integrations")
+  const { data: existing, error: lookupError } = await admin.from("whatsapp_integrations")
     .select("user_id").eq("phone_number_id", phoneNumberId).maybeSingle();
+  if (lookupError) return json({ error: "connection_lookup_failed" }, 503);
   if (existing && existing.user_id !== authData.user.id) {
     return json({ error: "phone_number_already_linked" }, 409);
   }
 
   // Uma conectada por usuário: desconecta as anteriores (sem apagar histórico).
-  await admin.from("whatsapp_integrations").update({ connection_status: "disconnected" })
+  const { error: disconnectError } = await admin.from("whatsapp_integrations")
+    .update({ connection_status: "disconnected" })
     .eq("user_id", authData.user.id).eq("connection_status", "connected")
     .neq("phone_number_id", phoneNumberId);
+  if (disconnectError) return json({ error: "could_not_rotate_connection" }, 503);
   const { error } = await admin.from("whatsapp_integrations").upsert({
     user_id: authData.user.id,
     phone_number_id: phoneNumberId,
