@@ -1,0 +1,13 @@
+# PRIMEFLOW — config Supabase (Edge Functions)
+# whatsapp-send: JWT obrigatório (verify_jwt = true, padrão) — sem login, sem envio.
+# whatsapp-webhook: SEM JWT (a Meta não manda JWT); segurança = assinatura
+# X-Hub-Signature-256 com META_APP_SECRET + verify token. Fail-closed no código.
+[functions.whatsapp-send]
+verify_jwt = true
+
+[functions.whatsapp-webhook]
+verify_jwt = false
+
+[functions.whatsapp-connect]
+verify_jwt = false
+# JWT validado internamente via auth.getUser; token Meta cifrado, nunca retornado.
