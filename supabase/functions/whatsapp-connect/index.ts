@@ -50,6 +50,17 @@ Deno.serve(async (req) => {
     return json({ error: "meta_token_phone_or_waba_mismatch" }, 422);
   }
 
+  // Assina o app aos eventos do WABA; sem isso, respostas reais não chegam ao webhook.
+  const subscriptionResponse = await fetch(
+    `https://graph.facebook.com/${graphVersion}/${wabaId}/subscribed_apps`,
+    { method: "POST", headers: { Authorization: `Bearer ${accessToken}` } },
+  );
+  const subscriptionData = await subscriptionResponse.json().catch(() => ({}));
+  if (!subscriptionResponse.ok ||
+      !(subscriptionData.success === true || subscriptionData.success === "true")) {
+    return json({ error: "meta_webhook_subscription_failed" }, 422);
+  }
+
   let encrypted: { ciphertext: string; iv: string };
   try { encrypted = await encryptSecret(accessToken); }
   catch { return json({ error: "server_encryption_not_configured" }, 503); }
