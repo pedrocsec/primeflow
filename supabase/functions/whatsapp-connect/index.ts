@@ -41,13 +41,21 @@ Deno.serve(async (req) => {
   const graphVersion = Deno.env.get("META_GRAPH_API_VERSION") || "v26.0";
   if (!/^v\\d+\\.0$/.test(graphVersion)) return json({ error: "invalid_graph_api_version" }, 503);
   const metaResponse = await fetch(
-    `https://graph.facebook.com/${graphVersion}/${phoneNumberId}?fields=id,display_phone_number,verified_name,whatsapp_business_account`,
+    `https://graph.facebook.com/${graphVersion}/${phoneNumberId}?fields=id,display_phone_number,verified_name`,
     { headers: { Authorization: `Bearer ${accessToken}` } },
   );
   const metaData = await metaResponse.json().catch(() => ({}));
-  if (!metaResponse.ok || String(metaData.id) !== phoneNumberId ||
-      String(metaData.whatsapp_business_account?.id || "") !== wabaId) {
-    return json({ error: "meta_token_phone_or_waba_mismatch" }, 422);
+  if (!metaResponse.ok || String(metaData.id) !== phoneNumberId) {
+    return json({ error: "meta_token_or_phone_number_invalid" }, 422);
+  }
+  const phoneListResponse = await fetch(
+    `https://graph.facebook.com/${graphVersion}/${wabaId}/phone_numbers?fields=id&limit=100`,
+    { headers: { Authorization: `Bearer ${accessToken}` } },
+  );
+  const phoneList = await phoneListResponse.json().catch(() => ({}));
+  if (!phoneListResponse.ok ||
+      !(phoneList.data || []).some((item: any) => String(item.id) === phoneNumberId)) {
+    return json({ error: "phone_number_not_owned_by_waba" }, 422);
   }
 
   // Assina o app aos eventos do WABA; sem isso, respostas reais não chegam ao webhook.
