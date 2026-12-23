@@ -1550,10 +1550,14 @@ window.waSendNextApi=async function(){
    return toast('Fora da janela de 24h: envio de texto bloqueado. O envio por template aprovado ainda não está disponível nesta tela.');
  if(!confirm('Enviar via API oficial para '+q.company+' pelo seu servidor?'))return;
  try{
+  const synced=await waSync();
+  if(!synced.ok)throw new Error('Não consegui sincronizar consentimento e contato com a nuvem: '+(synced.reason||'erro'));
+  const cloudLeadId=leadUuid(lead.id);
+  if(!cloudLeadId)throw new Error('Lead ainda não possui ID na nuvem. Sincronize a conta antes de enviar.');
   const r=await fetch(ep+'/whatsapp/send',{method:'POST',headers:{'Content-Type':'application/json',
    'Authorization':'Bearer '+sess.access_token,'apikey':sb.key},
    body:JSON.stringify({to:digits(lead.phone).length<=11?'55'+digits(lead.phone):digits(lead.phone),
-    message:q.message,leadId:lead.id,company:lead.company,idempotencyKey:(q.idemKey||(q.idemKey='pf-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12)))})});
+    message:q.message,leadId:cloudLeadId,company:lead.company,idempotencyKey:(q.idemKey||(q.idemKey='pf-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12)))})});
   const data=await r.json().catch(()=>({}));
   if(!r.ok)throw new Error(data.error||('HTTP '+r.status));
   const metaId=data.provider_message_id||data.id||'';
