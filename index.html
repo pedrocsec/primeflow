@@ -1364,7 +1364,41 @@ let cfg=Object.assign({paused:false,maxPerDay:20,minIntervalMin:2,requireApprova
 const saveAll=()=>{put(K.consent,consent);put(K.supp,suppression);put(K.queue,queue);put(K.hist,history);put(K.cfg,cfg);put(K.tpl,metaTpl);if(typeof scheduleWaSync==='function')scheduleWaSync()};
 const digits=p=>String(p||'').replace(/\D/g,'');
 const phoneKeyW=p=>{let d=digits(p);if(d.length>=12&&d.startsWith('55'))d=d.slice(2);return d};
-const endpoint=()=>String(store('primeflow2_wa_endpoint_v1','')||'').replace(/\/$/,'');
+const endpoint=()=>String(store('primeflow2_wa_endpoint_v1','')||'').replace(/\/$/,'') ||
+  (window.__primeflowSupabase&&window.__primeflowSupabase.url
+    ? String(window.__primeflowSupabase.url).replace(/\/$/,'')+'/functions/v1' : '');
+let waConnectionCheck=false;
+window.waRefreshConnection=async function(){
+ const sb=window.__primeflowSupabase, sess=sb&&sb.session, ep=endpoint();
+ const el=$('waMetaConnectionStatus'); if(!el)return;
+ if(!sess||!sess.access_token){el.textContent='Entre na sua conta para consultar a conexão.';return}
+ if(waConnectionCheck)return; waConnectionCheck=true;
+ try{
+  const r=await fetch(ep+'/whatsapp-connect',{headers:{'Authorization':'Bearer '+sess.access_token,'apikey':sb.key}});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(d.error||('HTTP '+r.status));
+  el.textContent=d.connected?'Conectado: '+(d.connection.display_phone_number||d.connection.phone_number_id):'Nenhum número conectado nesta conta.';
+ }catch(e){el.textContent='Status indisponível: '+e.message}
+ finally{waConnectionCheck=false}
+};
+window.waConnectMeta=async function(){
+ const sb=window.__primeflowSupabase,sess=sb&&sb.session,ep=endpoint();
+ if(!sess||!sess.access_token)return toast('Entre na conta antes de conectar.');
+ const accessToken=$('waMetaToken').value.trim(),phoneNumberId=$('waPhoneNumberId').value.trim(),wabaId=$('waWabaId').value.trim();
+ if(!accessToken||!/^\d{5,30}$/.test(phoneNumberId)||!/^\d{5,30}$/.test(wabaId))
+   return toast('Preencha o token Meta, Phone Number ID e WABA ID corretamente.');
+ if(!confirm('Enviar o token diretamente ao backend seguro do PRIMEFLOW? Ele não será salvo no navegador.'))return;
+ const btn=$('waConnectBtn');btn.disabled=true;btn.textContent='Conectando...';
+ try{
+  const r=await fetch(ep+'/whatsapp-connect',{method:'POST',headers:{'Content-Type':'application/json',
+   'Authorization':'Bearer '+sess.access_token,'apikey':sb.key},
+   body:JSON.stringify({accessToken,phoneNumberId,wabaId})});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(d.error||('HTTP '+r.status));
+  $('waMetaToken').value='';toast('Número conectado ao backend.');waRefreshConnection();
+ }catch(e){toast('Falha na conexão: '+e.message)}
+ finally{btn.disabled=false;btn.textContent='Conectar meu número'}
+};
 const isSuppressed=l=>suppression.some(s=>phoneKeyW(s.phone)===phoneKeyW(l.phone));
 const consentOf=l=>consent[l.id]||{status:'nao_autorizado',origin:'',at:''};
 const OPT_OUT=/\b(parar|pare|sair|descadastr|remover|n[aã]o quero|n[aã]o me mande|stop|cancelar)\b/i;
@@ -1382,6 +1416,16 @@ main.insertAdjacentHTML('beforeend',`
  <div class="top"><div><div class="eyebrow">WhatsApp Business Platform • Cloud API oficial</div>
  <h1>Central WhatsApp</h1><div class="sub">Fila controlada, consentimento e revisão humana. Sem backend Meta configurado, nada é enviado automaticamente.</div></div></div>
  <div id="waStatus" class="pf2-grid"></div>
+ <div class="card" style="margin-top:14px"><h2>Conectar meu WhatsApp Business</h2>
+  <p class="hint">Cada usuário conecta o próprio número. O token é enviado por HTTPS ao backend e não fica salvo no navegador.</p>
+  <div class="toolbar"><input id="waMetaToken" type="password" autocomplete="off" placeholder="Token de acesso da Meta" style="min-width:260px">
+   <input id="waPhoneNumberId" inputmode="numeric" placeholder="Phone Number ID">
+   <input id="waWabaId" inputmode="numeric" placeholder="WhatsApp Business Account ID">
+   <button id="waConnectBtn" class="primary" onclick="waConnectMeta()">Conectar meu número</button>
+  </div>
+  <p class="hint" id="waMetaConnectionStatus">Verificando conexão...</p>
+  <button onclick="waRefreshConnection()">Atualizar status</button>
+ </div>
  <div class="card" style="margin-top:14px"><h2>Proteção e limites</h2>
   <div class="toolbar">
    <label>Limite/dia <input id="waMax" type="number" min="1" max="1000" style="width:90px"></label>
@@ -1702,6 +1746,7 @@ setTimeout(()=>scheduleWaSync(),2500);
 
 
 function renderWA(){
+ if(typeof window.waRefreshConnection==='function')window.waRefreshConnection();
  if(!$('waStatus'))return;
  if(typeof isApproachedLead==='function'){const before=queue.length;queue=queue.filter(q=>{const l=leads.find(x=>x.id===q.leadId);return !(l&&isApproachedLead(l))});if(queue.length!==before)saveAll()}
  const ep=endpoint();
