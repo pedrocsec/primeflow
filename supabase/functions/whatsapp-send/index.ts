@@ -57,16 +57,31 @@ Deno.serve(async (req) => {
   const inWindow = inbound?.created_at &&
     Date.now() - new Date(inbound.created_at).getTime() < 24 * 60 * 60 * 1000;
 
+  const graphVersion = Deno.env.get("META_GRAPH_API_VERSION") || "v26.0";
+  if (!/^v\\d+\\.0$/.test(graphVersion)) return json({ error: "invalid_graph_api_version" }, 503);
+  let accessToken: string;
+  try { accessToken = await decryptSecret(integration.token_ciphertext, integration.token_iv); }
+  catch {
+    return json({ error: "credential_decryption_failed" }, 503);
+  }
+
   let payload: any;
   let bodyForHistory = message;
   if (template) {
     const name = String(template.name || "");
     const language = String(template.language || "pt_BR");
     if (!/^[a-z0-9_]{1,512}$/.test(name)) return json({ error: "invalid_template_name" }, 400);
-    const { data: approved } = await db.from("whatsapp_templates").select("id")
-      .eq("user_id", userId).eq("name", name).eq("language", language)
-      .eq("status", "approved").maybeSingle();
-    if (!approved) return json({ error: "template_not_approved_in_crm" }, 403);
+    // O status local do CRM não é prova de aprovação na Meta: consulta a fonte oficial.
+    const templateUrl = new URL(`https://graph.facebook.com/${graphVersion}/${integration.waba_id}/message_templates`);
+    templateUrl.searchParams.set("name", name);
+    templateUrl.searchParams.set("fields", "name,status,language");
+    const templateResponse = await fetch(templateUrl, {
+      headers: { Authorization: `Bearer ${accessToken}` },
+    });
+    const templateResult = await templateResponse.json().catch(() => ({}));
+    const approved = templateResponse.ok && (templateResult.data || []).some((t: any) =>
+      t.name === name && t.status === "APPROVED" && t.language === language);
+    if (!approved) return json({ error: "template_not_approved_by_meta" }, 403);
     payload = { messaging_product: "whatsapp", to: normalized, type: "template",
       template: { name, language: { code: language } } };
     bodyForHistory = `[template:${name}]`;
@@ -108,14 +123,9 @@ Deno.serve(async (req) => {
     return json({ error: "daily_send_limit_reached" }, 429);
   }
 
-  let accessToken: string;
-  try { accessToken = await decryptSecret(integration.token_ciphertext, integration.token_iv); }
-  catch { await db.from("whatsapp_messages").update({ status: "failed", error_code: "credential_decryption_failed" }).eq("id", reservation.id);
-    return json({ error: "credential_decryption_failed" }, 503); }
-
   let response: Response;
   try {
-    response = await fetch(`https://graph.facebook.com/v21.0/${integration.phone_number_id}/messages`, {
+    response = await fetch(`https://graph.facebook.com/${graphVersion}/${integration.phone_number_id}/messages`, {
       method: "POST",
       headers: { Authorization: `Bearer ${accessToken}`, "Content-Type": "application/json" },
       body: JSON.stringify(payload),
@@ -128,7 +138,7 @@ Deno.serve(async (req) => {
   const providerId = result?.messages?.[0]?.id || null;
   if (response.ok && providerId) {
     await db.from("whatsapp_messages").update({
-      status: "sent", provider_message_id: providerId,
+      status: "sent", provider_message_id: providerId, sent_at: new Date().toISOString(),
     }).eq("id", reservation.id);
     await db.from("whatsapp_contacts").update({
       last_message_at: new Date().toISOString(),
