@@ -12,11 +12,12 @@ function safeEqual(a: string, b: string) {
 }
 async function validSignature(raw: string, secret: string, header: string | null) {
   if (!header?.startsWith("sha256=")) return false;
+  const hex = header.slice(7);
+  if (!/^[a-f0-9]{64}$/i.test(hex)) return false;
+  const signature = Uint8Array.from(hex.match(/.{2}/g) || [], byte => parseInt(byte, 16));
   const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret),
-    { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-  const mac = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(raw));
-  const hex = [...new Uint8Array(mac)].map(b => b.toString(16).padStart(2, "0")).join("");
-  return safeEqual(header, `sha256=${hex}`);
+    { name: "HMAC", hash: "SHA-256" }, false, ["verify"]);
+  return crypto.subtle.verify("HMAC", key, signature, new TextEncoder().encode(raw));
 }
 
 Deno.serve(async (req) => {
@@ -37,6 +38,7 @@ Deno.serve(async (req) => {
   }
   let body: any;
   try { body = JSON.parse(raw); } catch { return new Response("invalid_json", { status: 400 }); }
+  if (body.object !== "whatsapp_business_account") return new Response("ignored", { status: 200 });
 
   const supa = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
   for (const entry of body.entry || []) for (const change of entry.changes || []) {
@@ -58,11 +60,13 @@ Deno.serve(async (req) => {
       if (!contact) continue; // não cria consentimento por receber mensagem
       const textBody = String(m.text?.body || "").slice(0, 4096);
 
-      await supa.from("whatsapp_messages").upsert({
+      const { error: inboundError } = await supa.from("whatsapp_messages").insert({
         user_id: userId, contact_id: contact.id, lead_id: contact.lead_id,
         phone: normalized, direction: "inbound", status: "received",
-        body: textBody, provider_message_id: String(m.id),
-      }, { onConflict: "provider_message_id", ignoreDuplicates: true });
+        body: textBody || "[mensagem sem texto]", provider_message_id: String(m.id),
+      });
+      // A restrição única do provider_message_id torna a repetição do webhook inofensiva.
+      if (inboundError && inboundError.code !== "23505") continue;
 
       const patch: Record<string, unknown> = { last_message_at: new Date().toISOString() };
       if (OPT_OUT.test(textBody)) {
@@ -80,10 +84,16 @@ Deno.serve(async (req) => {
       };
       const mapped = map[String(status.status)];
       if (!mapped || !status.id) continue;
-      await supa.from("whatsapp_messages").update({
+      const timestamp = status.timestamp ? new Date(Number(status.timestamp) * 1000).toISOString() : new Date().toISOString();
+      const patch: Record<string, unknown> = {
         status: mapped,
         error_code: status.errors ? JSON.stringify(status.errors).slice(0, 500) : null,
-      }).eq("user_id", userId).eq("provider_message_id", String(status.id));
+      };
+      if (mapped === "sent") patch.sent_at = timestamp;
+      if (mapped === "delivered") patch.delivered_at = timestamp;
+      if (mapped === "read") patch.read_at = timestamp;
+      await supa.from("whatsapp_messages").update(patch)
+        .eq("user_id", userId).eq("provider_message_id", String(status.id));
     }
   }
   return new Response("ok", { status: 200 });
