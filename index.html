@@ -1546,8 +1546,8 @@ window.waSendNextApi=async function(){
  if(!sess||!sess.access_token)return toast('Entre na conta (aba Conta e nuvem) antes de enviar pela API. Nada foi enviado.');
  if(ep&&!/^https:\/\/[^\s]+$/.test(ep))return toast('Endpoint inválido: só https. Nada foi enviado.');
  if(!ep)return toast('Não conectado: configure o endpoint do servidor (aba Inteligência) com as credenciais Meta no backend. Nada foi enviado.');
- if(!windowOpen(lead.id)&&!metaTpl.some(t=>waLocal('tpl',t.status)==='aprovado'))
-   return toast('Fora da janela de 24h e sem template aprovado registrado: a Meta exige template. Nada foi enviado.');
+ if(!windowOpen(lead.id))
+   return toast('Fora da janela de 24h: envio de texto bloqueado. O envio por template aprovado ainda não está disponível nesta tela.');
  if(!confirm('Enviar via API oficial para '+q.company+' pelo seu servidor?'))return;
  try{
   const r=await fetch(ep+'/whatsapp/send',{method:'POST',headers:{'Content-Type':'application/json',
@@ -1755,8 +1755,8 @@ function renderWA(){
   recv:history.filter(h=>h.dir==='in').length,
   fail:history.filter(h=>h.status==='falha').length};
  $('waStatus').innerHTML=`
-  <div class="card"><h2>Conexão Cloud API</h2><p><b>${ep?'Endpoint configurado':'Não conectado'}</b></p>
-  <p class="muted">${ep?escW(ep):'Sem servidor/credenciais Meta. Modo assistido disponível; envio automático desligado.'}</p>
+  <div class="card"><h2>Conexão Cloud API</h2><p><b>${ep?'Backend Supabase configurado':'Backend não configurado'}</b></p>
+  <p class="muted">${ep?escW(ep)+' • o número precisa estar conectado abaixo':'Backend indisponível. Modo assistido disponível; envio automático desligado.'}</p>
   <p class="muted">Número comercial: ${escW(cfg.numberLabel||'não configurado')}</p></div>
   <div class="card"><h2>Fila</h2><p>${counts.pend} pendente(s) • ${sentToday()}/${cfg.maxPerDay} enviada(s) hoje</p>
   <p class="muted">${cfg.paused?'⏸ Pausada':cfg.approved?'Aprovada humanamente':'Aguardando aprovação humana'}</p></div>
