@@ -1544,11 +1544,11 @@ const leadUuid=id=>{if(/^[0-9a-f-]{36}$/i.test(String(id||'')))return id;
  try{return (JSON.parse(localStorage.getItem('primeflow_supabase_idmap_v1')||'{}'))['lead:'+id]||null}catch(e){return null}};
 /* Mapeamento PT (local/UI) <-> canônico Supabase/Edge Functions.
    Local continua em português; só a fronteira do sync traduz. */
-const WA_CANON={consent:{autorizado:'authorized',descadastrado:'revoked',nao_autorizado:'unauthorized'},
+const WA_CANON={consent:{autorizado:'authorized',descadastrado:'revoked',nao_autorizado:'not_authorized'},
  dir:{out:'outbound',in:'inbound'},
  status:{pendente:'queued',enviada:'sent',entregue:'delivered',lida:'read',recebida:'received',falha:'failed'},
  tpl:{pendente:'pending',aprovado:'approved',rejeitado:'rejected'}};
-const WA_LOCAL={consent:{authorized:'autorizado',revoked:'descadastrado',unauthorized:'nao_autorizado'},
+const WA_LOCAL={consent:{authorized:'autorizado',revoked:'descadastrado',not_authorized:'nao_autorizado'},
  dir:{outbound:'out',inbound:'in'},
  status:{queued:'pendente',sent:'enviada',delivered:'entregue',read:'lida',received:'recebida',failed:'falha'},
  tpl:{pending:'pendente',approved:'aprovado',rejected:'rejeitado'}};
@@ -1643,11 +1643,11 @@ async function waSync(){
       suppressed_at:x.at||new Date().toISOString(),consent_evidence:null,approached_at:null,approached_unlocked_at:null})});
   if(rows.size){
    const full=[...rows.values()];
-   try{await sb.api('/rest/v1/whatsapp_contacts?on_conflict=user_id,phone',{method:'POST',body:full,
+   try{await sb.api('/rest/v1/whatsapp_contacts?on_conflict=user_id,phone_normalized',{method:'POST',body:full,
      headers:{Prefer:'resolution=merge-duplicates,return=minimal'}})}
    catch(e){ /* colunas novas ainda não migradas: grava no esquema atual */
      const base=full.map(({approached_at,approached_unlocked_at,...r})=>r);
-     await sb.api('/rest/v1/whatsapp_contacts?on_conflict=user_id,phone',{method:'POST',body:base,
+     await sb.api('/rest/v1/whatsapp_contacts?on_conflict=user_id,phone_normalized',{method:'POST',body:base,
        headers:{Prefer:'resolution=merge-duplicates,return=minimal'}})}}
   /* --- push histórico --- */
   const msgRows=history.filter(h=>normPhone(h.phone).length>=12).map(h=>{
