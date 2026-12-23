@@ -50,7 +50,10 @@ Deno.serve(async (req) => {
     return json({ error: "meta_token_phone_or_waba_mismatch" }, 422);
   }
 
-  const { ciphertext, iv } = await encryptSecret(accessToken);
+  let encrypted: { ciphertext: string; iv: string };
+  try { encrypted = await encryptSecret(accessToken); }
+  catch { return json({ error: "server_encryption_not_configured" }, 503); }
+  const { ciphertext, iv } = encrypted;
   // Não permite que um usuário tome posse de um número já conectado por outra conta.
   const { data: existing, error: lookupError } = await admin.from("whatsapp_integrations")
     .select("user_id").eq("phone_number_id", phoneNumberId).maybeSingle();
