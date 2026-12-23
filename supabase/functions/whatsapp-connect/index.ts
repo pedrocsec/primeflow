@@ -6,7 +6,7 @@ import { getBearer, json } from "../_shared/http.ts";
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return json({});
-  if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  if (req.method !== "POST" && req.method !== "GET") return json({ error: "method_not_allowed" }, 405);
 
   const jwt = getBearer(req);
   if (!jwt) return json({ error: "unauthorized" }, 401);
@@ -18,6 +18,14 @@ Deno.serve(async (req) => {
   const admin = createClient(url, serviceKey);
   const { data: authData, error: authError } = await admin.auth.getUser(jwt);
   if (authError || !authData.user) return json({ error: "invalid_session" }, 401);
+
+  if (req.method === "GET") {
+    const { data: current, error } = await admin.from("whatsapp_integrations")
+      .select("phone_number_id,display_phone_number,verified_name,connection_status,connected_at")
+      .eq("user_id", authData.user.id).eq("connection_status", "connected").maybeSingle();
+    if (error) return json({ error: "connection_status_unavailable" }, 503);
+    return json({ connected: !!current, connection: current || null });
+  }
 
   let body: any;
   try { body = await req.json(); } catch { return json({ error: "invalid_json" }, 400); }
